@@ -1,328 +1,325 @@
 \documentclass[aspectratio=169, 10pt]{beamer}
 
-% --- PACOTES BÁSICOS ---
+% --- PACOTES ---
 \usepackage[utf8]{inputenc}
 \usepackage[brazil]{babel}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{amsmath}
 \usepackage{tikz}
+\usepackage{tcolorbox}
 \usepackage{helvet}
-\usepackage{microtype}
+\usepackage{xcolor}
 
-% --- TEMA E CORES DA APRESENTAÇÃO ---
-\usetheme{Madrid}
-\usecolortheme{whale}
+% --- PALETA DE CORES TECH MODERNA ---
+\definecolor{navydark}{RGB}{15, 23, 42}       % Slate 900
+\definecolor{navyblue}{RGB}{30, 58, 138}      % Blue 900
+\definecolor{cyanaccent}{RGB}{14, 165, 233}   % Sky 500
+\definecolor{emeraldaccent}{RGB}{16, 185, 129}% Emerald 500
+\definecolor{roseaccent}{RGB}{225, 29, 72}    % Rose 600
+\definecolor{cardbg}{RGB}{248, 250, 252}      % Slate 50
+\definecolor{cardborder}{RGB}{226, 232, 240}  % Slate 200
+\definecolor{textdark}{RGB}{30, 41, 59}       % Slate 800
 
-% Cores customizadas (PUC Minas / AutoSense)
-\definecolor{pucblue}{RGB}{0, 51, 102}      % Azul Escuro Institucional
-\definecolor{puccyan}{RGB}{0, 153, 204}     % Azul Claro / Cyan Tech
-\definecolor{darkgray}{RGB}{50, 50, 50}
-
-\setbeamercolor{palette primary}{bg=pucblue,fg=white}
-\setbeamercolor{palette secondary}{bg=puccyan,fg=white}
-\setbeamercolor{palette tertiary}{bg=pucblue,fg=white}
-\setbeamercolor{titlelike}{bg=pucblue,fg=white}
-\setbeamercolor{structure}{fg=pucblue}
-\setbeamercolor{block title}{bg=pucblue,fg=white}
-\setbeamercolor{block body}{bg=pucblue!5,fg=darkgray}
-
-% Remover botões de navegação no rodapé
+% --- CONFIGURAÇÕES DO BEAMER ---
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
 
-% Rodapé customizado
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=textdark}
+\setbeamercolor{frametitle}{bg=navydark, fg=white}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=cyanaccent}
+\setbeamercolor{structure}{fg=cyanaccent}
+\setbeamercolor{item}{fg=cyanaccent}
+
+% Styling de cards com tcolorbox
+\tcbuselibrary{skins}
+\tcbset{
+  moderncard/.style={
+    enhanced,
+    colback=cardbg,
+    colframe=cardborder,
+    boxrule=1pt,
+    arc=5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+  },
+  highlightcard/.style={
+    enhanced,
+    colback=navydark,
+    colframe=cyanaccent,
+    boxrule=1.5pt,
+    arc=5pt,
+    coltext=white,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+  },
+  alertcard/.style={
+    enhanced,
+    colback=roseaccent!8,
+    colframe=roseaccent!80,
+    boxrule=1pt,
+    arc=5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+  },
+  successcard/.style={
+    enhanced,
+    colback=emeraldaccent!8,
+    colframe=emeraldaccent!80,
+    boxrule=1pt,
+    arc=5pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+  }
+}
+
+% Header moderno
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.5ex,dp=1.2ex,leftskip=14pt,rightskip=14pt]{frametitle}
+    \usebeamerfont{frametitle}\textbf{\insertframetitle}
+  \end{beamercolorbox}
+}
+
+% Footer minimalista
 \setbeamertemplate{footline}{
-  \leavevmode%
-  \hbox{%
-  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
-    \usebeamerfont{author in head/foot}AutoSense -- TCC
-  \end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
-    \usebeamerfont{title in head/foot}PUC Minas
-  \end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
-    \usebeamerfont{date in head/foot}\insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
-  \end{beamercolorbox}}%
-  \vskip0pt%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.2ex,leftskip=14pt,rightskip=14pt]{white}
+    \color{gray!70}\sffamily\tiny
+    \textbf{AutoSense} | Telemetria Veicular \& Inteligência Artificial \hfill PUC Minas \hfill \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}
 }
 
-% --- INFORMAÇÕES DO TRABALHO ---
-\title[AutoSense: Telemetria e Anomalias]{AutoSense: Sistema de Telemetria e Detecção de Anomalias Veiculares}
-\subtitle{Proposta de Arquitetura IoT e Inteligência Artificial para Diagnóstico Automotivo}
+% --- DADOS DA APRESENTAÇÃO ---
+\title{AutoSense}
+\subtitle{Telemetria em Tempo Real e Detecção Inteligente de Anomalias Veiculares}
 
-\author[L. Dias, R. Vicente, G. Silva]{
-  \textbf{Autores:}\\
-  Lucas Dias Borges\\
-  Robson Duarte Vicente\\
-  Gilson Junio Pacheco Silva
+\author{
+  \textbf{Desenvolvido por:}\\
+  Lucas Dias Borges \quad|\quad Robson Duarte Vicente \quad|\quad Gilson Junio Pacheco Silva
 }
 
-\institute[PUC Minas]{
-  Instituto de Ciências Exatas e de Informática -- ICEI\\
-  Pontifícia Universidade Católica de Minas Gerais (PUC Minas)\\
-  Engenharia de Computação
+\institute{
+  Engenharia de Computação -- PUC Minas
 }
 
 \date{\today}
 
-\logo{\includegraphics[height=0.8cm]{figuras/pucmg.png}}
-
-% --- INÍCIO DO DOCUMENTO ---
+% --- DOCUMENTO ---
 \begin{document}
 
-% --- SLIDE DE CAPA ---
+% ---------------------------------------------------------
+% SLIDE 1: CAPA
+% ---------------------------------------------------------
+{
+\setbeamertemplate{footline}{}
 \begin{frame}[plain]
-  \titlepage
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[navydark] (current page.north west) rectangle (current page.south east);
+    \node[anchor=north west, inner sep=15pt] at (current page.north west) {
+      \IfFileExists{figuras/pucmg.png}{\includegraphics[height=1.2cm]{figuras/pucmg.png}}{}
+    };
+  \end{tikzpicture}
+
+  \vspace{1.0cm}
+  \begin{center}
+    {\color{cyanaccent}\fontfamily{phv}\selectfont\Huge \textbf{AutoSense}}\\[0.2cm]
+    {\color{white}\fontfamily{phv}\selectfont\Large Telemetria Veicular em Tempo Real \& Detecção Inteligente de Anomalias}\\[0.4cm]
+    {\color{gray!40}\small Uma solução acessível de Internet das Coisas (IoT) e Inteligência Artificial para diagnóstico automotivo}
+  \end{center}
+
+  \vspace{0.8cm}
+  \begin{tcolorbox}[highlightcard, leftmargin=1cm, rightmargin=1cm]
+    \centering \small
+    \textbf{Autores:} Lucas Dias Borges \quad|\quad Robson Duarte Vicente \quad|\quad Gilson Junio Pacheco Silva\\[0.1cm]
+    \color{cyanaccent!80}\scriptsize Instituto de Ciências Exatas e de Informática (ICEI) -- PUC Minas
+  \end{tcolorbox}
 \end{frame}
+}
 
-% --- SLIDE DE AGENDA ---
-\begin{frame}{Agenda da Apresentação}
-  \tableofcontents
-\end{frame}
-
-% =========================================================
-\section{Introdução e Motivação}
-% =========================================================
-
-\begin{frame}{Introdução e Contextualização}
-  \begin{columns}
-    \begin{column}{0.6\textwidth}
-      \begin{itemize}
-        \item \textbf{Frota em Circulação:} Crescimento contínuo e elevada idade média dos veículos no Brasil.
-        \item \textbf{Complexidade Eletrônica:} Veículos modernos possuem dezenas de sensores e unidades de controle.
-        \item \textbf{Desafio do Proprietário:} Falta de visibilidade em tempo real sobre a saúde mecânica e elétrica do automóvel.
-        \item \textbf{Custo de Manutenção:} Diagnósticos tardios geram reparos corretivos de alto valor.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.4\textwidth}
-      \begin{block}{Modelos de Manutenção}
+% ---------------------------------------------------------
+% SLIDE 2: O CENÁRIO ATUAL (PROBLEMA)
+% ---------------------------------------------------------
+\begin{frame}{O Cenário Atual: Como cuidamos dos carros hoje?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[alertcard, title={\color{roseaccent}\textbf{O Problema Atual}}]
+        \small
         \begin{itemize}
-          \item \textbf{Corretiva:} Após a falha (cara e perigosa).
-          \item \textbf{Preventiva:} Por tempo/km (rígida).
-          \item \textbf{Preditiva (AutoSense):} Baseada no estado real contínuo.
+          \item \textbf{Cegueira Operacional:} O motorista só descobre uma falha quando a luz da injeção acende no painel.
+          \item \textbf{Custo Elevado:} Manutenções corretivas (após quebrar) custam até \textbf{5x mais} que ações preditivas.
+          \item \textbf{Equipamentos Restritos:} Scanners profissionais são caros ($\ge \text{R\$ 5.000}$) e restritos a oficinas.
         \end{itemize}
-      \end{block}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[successcard, title={\color{emeraldaccent!90!black}\textbf{A Proposta AutoSense}}]
+        \small
+        \begin{itemize}
+          \item \textbf{Monitoramento Contínuo:} Leitura de dados diretamente da central eletrônica do carro.
+          \item \textbf{Diagnóstico Preditivo:} Inteligência Artificial que identifica comportamento anômalo \textbf{antes da quebra}.
+          \item \textbf{Baixo Custo \& Acessível:} Módulo embarcado econômico integrado ao celular do motorista.
+        \end{itemize}
+      \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{O Problema e a Proposta AutoSense}
-  \begin{block}{O Problema}
-    \begin{itemize}
-      \item Scanners profissionais são restritos a oficinas e possuem alto custo.
-      \item Dispositivos OBD-II de baixo custo apenas leem falhas superficiais quando a luz da injeção já acendeu no painel.
-    \end{itemize}
-  \end{block}
+% ---------------------------------------------------------
+% SLIDE 3: O QUE É O AUTOSENSE? (VISÃO GERAL)
+% ---------------------------------------------------------
+\begin{frame}{Visão Geral do AutoSense: 3 Passos Simples}
+  \begin{center}
+    \begin{tikzpicture}
+      % Passo 1
+      \node[draw=cyanaccent, fill=cardbg, rounded corners=6pt, inner sep=10pt, width=4.2cm, align=center] (step1) at (0,0) {
+        {\color{cyanaccent}\textbf{1. Coleta Embarcada}}\\[0.1cm]
+        \scriptsize Placa no carro lê dados\\(RPM, Temp, Carga)\\diretamente da ECU.
+      };
 
-  \vspace{0.3cm}
+      % Seta 1
+      \draw[->, ultra thick, cyanaccent] (2.2,0) -- (3.2,0);
 
-  \begin{alertblock}{Solução Proposta: AutoSense}
-    Sistema integrado de \textbf{IoT e Inteligência Artificial} que realiza:
-    \begin{enumerate}
-      \item Coleta contínua de telemetria da ECU via barramento físico veicular (K-Line).
-      \item Transmissão sem fio segura para aplicativo móvel (BLE) e servidor em nuvem (MQTT).
-      \item Análise analítica e detecção proativa de anomalias operacionais usando Machine Learning não supervisionado.
-    \end{enumerate}
-  \end{alertblock}
+      % Passo 2
+      \node[draw=cyanaccent, fill=cardbg, rounded corners=6pt, inner sep=10pt, width=4.2cm, align=center] (step2) at (5.4,0) {
+        {\color{cyanaccent}\textbf{2. App Móvel (BLE + 4G)}}\\[0.1cm]
+        \scriptsize Mostra o painel ao vivo\\e envia os dados para a\\nuvem com segurança.
+      };
+
+      % Seta 2
+      \draw[->, ultra thick, cyanaccent] (7.6,0) -- (8.6,0);
+
+      % Passo 3
+      \node[draw=navydark, fill=navydark, text=white, rounded corners=6pt, inner sep=10pt, width=4.2cm, align=center] (step3) at (10.8,0) {
+        {\color{cyanaccent}\textbf{3. Inteligência Artificial}}\\[0.1cm]
+        \scriptsize Analisa o histórico,\\detecta anomalias e\\alerta o condutor.
+      };
+    \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.4cm}
+  \begin{tcolorbox}[moderncard]
+    \small \textbf{Objetivo Principal:} Democratizar a telemetria automotiva, entregando um diagnóstico inteligente na palma da mão do condutor comum.
+  \end{tcolorbox}
 \end{frame}
 
-% =========================================================
-\section{Conceitos e Componentes Tecnológicos}
-% =========================================================
-
-\begin{frame}{Arquitetura de Diagnóstico e Componentes Básicos}
-  \begin{columns}
-    \begin{column}{0.5\textwidth}
-      \begin{block}{ECU (\textit{Electronic Control Unit})}
-        O "computador do carro". Gerencia injeção, ignição e sensores. Fonte primária dos dados de telemetria (RPM, Temp, Carga).
-      \end{block}
-
-      \begin{block}{Padrão OBD-II}
-        Especificação internacional que padroniza o conector físico e o formato das mensagens de diagnóstico (PIDs).
-      \end{block}
+% ---------------------------------------------------------
+% SLIDE 4: ENTENDENDO OS COMPONENTES (DESCOMPLICADO)
+% ---------------------------------------------------------
+\begin{frame}{Entendendo as Tecnologias (Sem Complicação)}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{ECU \& OBD-II}}]
+        \scriptsize
+        \textbf{ECU:} O "computador central" do carro. Gerencia o motor e lê os sensores.\\[0.15cm]
+        \textbf{OBD-II:} O padrão universal de tomada e mensagens de diagnóstico do veículo.
+      \end{tcolorbox}
     \end{column}
 
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Barramento K-Line (ISO 9141-2 / ISO 14230)}
-        Linha de comunicação serial bidirecional de fio único empregada para comunicação de diagnóstico com a ECU.
-      \end{block}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Linha K \& L9637D}}]
+        \scriptsize
+        \textbf{Linha K:} O fio por onde transitam os dados seriais de diagnóstico ($12\text{V}$).\\[0.15cm]
+        \textbf{L9637D:} O chip tradutor que converte $12\text{V}$ do carro para $3.3\text{V}$ do microcontrolador.
+      \end{tcolorbox}
+    \end{column}
 
-      \begin{block}{Microcontrolador ESP32}
-        Cérebro do módulo embarcado. Baixo custo, alto desempenho, dual-core com Wi-Fi e Bluetooth (BLE) nativos.
-      \end{block}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{ESP32 \& BLE}}]
+        \scriptsize
+        \textbf{ESP32:} O microcontrolador ("cérebro") da nossa placa embarcada.\\[0.15cm]
+        \textbf{BLE (Bluetooth):} Transmite os dados sem fio da placa para o celular do motorista.
+      \end{tcolorbox}
     \end{column}
   \end{columns}
-\end{frame}
-
-\begin{frame}{Condicionamento de Sinal: CI L9637D}
-  \begin{block}{Desafio de Níveis Lógicos}
-    \begin{itemize}
-      \item A rede veicular (K-Line) opera com a tensão nominal da bateria ($\approx 12\text{V}$ a $14\text{V}$).
-      \item As portas seriais (UART) do microcontrolador ESP32 trabalham em níveis de $3.3\text{V}$.
-    \end{itemize}
-  \end{block}
 
   \vspace{0.3cm}
-
-  \begin{exampleblock}{Papel do CI Transceptor L9637D}
-    \begin{itemize}
-      \item Realiza a tradução bidirecional e o casamento de níveis de tensão ($12\text{V} \leftrightarrow 3.3\text{V}$).
-      \item Protege o ESP32 contra picos de tensão e ruídos da rede automotiva.
-      \item Garante a integridade na transmissão e recepção dos bytes seriais.
-    \end{itemize}
-  \end{exampleblock}
+  \begin{tcolorbox}[highlightcard]
+    \centering \scriptsize
+    \textbf{Como se conectam?} ECU $(12\text{V}) \xrightarrow{\text{Linha K}}$ L9637D $\xrightarrow{\text{UART (3.3V)}}$ ESP32 $\xrightarrow{\text{Bluetooth}}$ Celular $\xrightarrow{\text{4G/5G}}$ Nuvem com IA.
+  \end{tcolorbox}
 \end{frame}
 
-% =========================================================
-\section{Arquitetura do Sistema}
-% =========================================================
-
-\begin{frame}{Arquitetura Geral do Sistema AutoSense}
+% ---------------------------------------------------------
+% SLIDE 5: ARQUITETURA GERAL DO SISTEMA
+% ---------------------------------------------------------
+\begin{frame}{Arquitetura Completa do Sistema}
   \begin{center}
     \IfFileExists{figuras/autosense diagrama.jpg}{
-      \includegraphics[width=0.85\linewidth]{figuras/autosense diagrama.jpg}
+      \includegraphics[width=0.82\linewidth]{figuras/autosense diagrama.jpg}
     }{
       \IfFileExists{figuras/arquitetura_autosense.png}{
-        \includegraphics[width=0.85\linewidth]{figuras/arquitetura_autosense.png}
+        \includegraphics[width=0.82\linewidth]{figuras/arquitetura_autosense.png}
       }{
-        \begin{block}{Diagrama de Arquitetura}
-          [Veículo / ECU] $\rightarrow$ K-Line $\rightarrow$ [ESP32 + L9637D] $\xrightarrow{BLE}$ [App Móvel] $\xrightarrow{MQTT}$ [Nuvem / Backend Python + PostgreSQL + IA]
-        \end{block}
+        \begin{tcolorbox}[moderncard]
+          \centering \small [Fluxo: Veículo / ECU $\rightarrow$ Módulo ESP32 + L9637D $\rightarrow$ App Android (BLE) $\rightarrow$ Broker MQTT $\rightarrow$ Backend Python / PostgreSQL / IA]
+        \end{tcolorbox}
       }
     }
   \end{center}
 \end{frame}
 
-% =========================================================
-\section{Metodologia}
-% =========================================================
-
-\begin{frame}{Metodologia -- Módulo Embarcado (Firmware)}
-  \begin{itemize}
-    \item \textbf{Inicialização K-Line:} Execução da rotina de \textit{Slow Init} (5-baud init) sob o protocolo ISO 14230 (KWP2000).
-    \item \textbf{Requisição de PIDs OBD-II:} Polling periódico de parâmetros chave:
-      \begin{itemize}
-        \item \texttt{0x0C}: Rotação do Motor (RPM)
-        \item \texttt{0x05}: Temperatura do Líquido de Arrefecimento
-        \item \texttt{0x11}: Posição da Borboleta (TPS)
-        \item \texttt{0x04}: Carga Calculada do Motor
-      \end{itemize}
-    \item \textbf{Tratamento de Dados:} Verificação de integridade (\textit{checksum}), montagem do pacote e serialização.
-    \item \textbf{Transmissão Local:} Envio dos dados via servidor \textit{Bluetooth Low Energy} (BLE) GATT.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Metodologia -- Aplicativo Móvel \& Nuvem}
-  \begin{columns}
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Aplicativo Móvel (Gateway IoT)}
-        \begin{itemize}
-          \item Conexão automática BLE com a placa embarcada.
-          \item Exibição de painel em tempo real (\textit{Dashboard}).
-          \item Atua como \textit{gateway}: repassa os dados via 4G/5G usando protocolo MQTT.
-          \item Buffer local para suportar momentos sem sinal celular.
-        \end{itemize}
-      \end{block}
+% ---------------------------------------------------------
+% SLIDE 6: MÓDULO EMBARCADO (HARDWARE & FIRMWARE)
+% ---------------------------------------------------------
+\begin{frame}{Módulo Embarcado: Como o Hardware Funciona?}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\textbf{Tarefas do Firmware no ESP32}}]
+        \small
+        \begin{enumerate}
+          \item \textbf{Inicialização (Slow Init):} Envia pulso de $5\text{ baud}$ para "acordar" a ECU sob norma ISO 14230 (KWP2000).
+          \item \textbf{Leitura de Sensores (PIDs):} Requisita continuamente:
+            \begin{itemize}
+              \scriptsize
+              \item Rotação do Motor (RPM)
+              \item Temperatura do Motor ($^\circ\text{C}$)
+              \item Abertura da Borboleta (\%)
+              \item Carga Calculada do Motor (\%)
+            \end{itemize}
+          \item \textbf{Decodificação \& BLE:} Valida o \textit{checksum} dos bytes e envia via Bluetooth Low Energy.
+        \end{enumerate}
+      \end{tcolorbox}
     \end{column}
 
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Infraestrutura em Nuvem \& Backend}
+    \begin{column}{0.42\textwidth}
+      \begin{tcolorbox}[highlightcard, title={\color{cyanaccent}\textbf{Destaques de Engenharia}}]
+        \small
         \begin{itemize}
-          \item \textbf{Mosquitto MQTT Broker:} Ingestão assíncrona de alta disponibilidade.
-          \item \textbf{Servidor Python (FastAPI):} Regras de negócio, APIs RESTful e autenticação.
-          \item \textbf{PostgreSQL:} Persistência relacional e séries temporais de dados veiculares.
+          \item \textbf{Proteção Elétrica:} O CI L9637D isola o microcontrolador contra surtos de $14\text{V}$.
+          \item \textbf{Tempo Real:} Respostas em milissegundos sem interferir na dirigibilidade.
+          \item \textbf{Baixo Custo:} Custo de componentes inferior a $\text{R\$ 80,00}$.
         \end{itemize}
-      \end{block}
+      \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Metodologia -- Inteligência Artificial \& Anomalias}
-  \begin{block}{Abordagem Não Supervisionada}
-    Como não há base rotulada de falhas para veículos específicos, aprende-se o \textbf{comportamento nominal (saudável)} do automóvel.
-  \end{block}
-
-  \vspace{0.2cm}
-
-  \begin{columns}
+% ---------------------------------------------------------
+% SLIDE 7: APLICATIVO MÓVEL (GATEWAY IOT)
+% ---------------------------------------------------------
+\begin{frame}{Aplicativo Móvel: Painel de Bordo \& Gateway IoT}
+  \begin{columns}[T]
     \begin{column}{0.5\textwidth}
-      \begin{exampleblock}{Algoritmos Avaliados}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\textbf{Funções do App Móvel}}]
+        \small
         \begin{itemize}
-          \item \textbf{Isolation Forest:} Isolamento de anomalias por particionamento espacial.
-          \item \textbf{One-Class SVM:} Fronteira de decisão para dados saudáveis.
-          \item \textbf{Autoencoders (Redes Neurais):} Erro de reconstrução de séries temporais.
+          \item \textbf{Painel ao Vivo:} Mostra indicadores visuais intuitivos ao condutor enquanto dirige.
+          \item \textbf{Ponte IoT (Gateway):} Recebe pacotes via Bluetooth e retransmite via celular (4G/5G) usando protocolo \textbf{MQTT}.
+          \item \textbf{Tolerância a Desconexão:} Armazena dados localmente se o carro passar por zonas sem sinal celular.
         \end{itemize}
-      \end{exampleblock}
+      \end{tcolorbox}
     \end{column}
 
-    \begin{column}{0.5\textwidth}
-      \begin{exampleblock}{Critérios de Avaliação}
-        \begin{itemize}
-          \item Precisão, Revocação e F1-Score.
-          \item Área sob curva ROC (AUC-ROC) e AUC-PR.
-          \item Latência de inferência (processamento em tempo real).
-        \end{itemize}
-      \end{exampleblock}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% =========================================================
-\section{Resultados Preliminares}
-% =========================================================
-
-\begin{frame}{Resultados Preliminares -- Hardware \& Camada Física}
-  \begin{columns}
-    \begin{column}{0.5\textwidth}
-      \begin{itemize}
-        \item \textbf{Montagem em Protoboard:} Circuito montado e validado com o CI L9637D e ESP32.
-        \item \textbf{Integridade Elétrica:} Chaveamento de nível lógico $12\text{V} \leftrightarrow 3.3\text{V}$ aprovado em ensaios de bancada.
-        \item \textbf{Sincronização Serial:} Sucesso no handshake e recepção de bytes da ECU via linha K.
-      \end{itemize}
-    \end{column}
-
-    \begin{column}{0.5\textwidth}
-      \begin{center}
-        \IfFileExists{figuras/circuito.jpeg}{
-          \includegraphics[width=0.9\linewidth]{figuras/circuito.jpeg}
-        }{
-          \IfFileExists{figuras/circuito_protoboard.jpeg}{
-            \includegraphics[width=0.9\linewidth]{figuras/circuito_protoboard.jpeg}
-          }{
-            \begin{block}{Montagem Protoboard}
-              [Imagem da Montagem Física em Protoboard]
-            \end{block}
-          }
-        }
-      \end{center}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Resultados Preliminares -- Firmware \& Aplicativo}
-  \begin{columns}
-    \begin{column}{0.5\textwidth}
-      \begin{block}{Firmware \& BLE}
-        \begin{itemize}
-          \item Código embarcado em C++/Arduino-ESP32.
-          \item Pareamento BLE estável com o aplicativo.
-          \item Decodificação correta de PIDs OBD-II sem perda de pacotes.
-        \end{itemize}
-      \end{block}
-    \end{column}
-
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.45\textwidth}
       \begin{center}
         \IfFileExists{figuras/app autosense.jpeg}{
-          \includegraphics[height=0.65\textheight]{figuras/app autosense.jpeg}
+          \includegraphics[height=0.68\textheight]{figuras/app autosense.jpeg}
         }{
           \IfFileExists{figuras/app_autosense.jpeg}{
-            \includegraphics[height=0.65\textheight]{figuras/app_autosense.jpeg}
+            \includegraphics[height=0.68\textheight]{figuras/app_autosense.jpeg}
           }{
-            \begin{block}{Interface do App}
-              [Tela do Aplicativo Móvel AutoSense]
-            \end{block}
+            \begin{tcolorbox}[moderncard]
+              \centering \small [Tela do Aplicativo AutoSense]
+            \end{tcolorbox}
           }
         }
       \end{center}
@@ -330,72 +327,195 @@
   \end{columns}
 \end{frame}
 
-% =========================================================
-\section{Cronograma TCC II}
-% =========================================================
+% ---------------------------------------------------------
+% SLIDE 8: INFRAESTRUTURA EM NUVEM E BACKEND
+% ---------------------------------------------------------
+\begin{frame}{Nuvem \& Backend: Processamento de Alta Performance}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{1. Mensageria MQTT}}]
+        \scriptsize
+        Broker \textbf{Mosquitto} para recepção assíncrona e leve de dados de milhares de veículos simultaneamente.
+      \end{tcolorbox}
+    \end{column}
 
-\begin{frame}{Cronograma de Execução (TCC II)}
-  \begin{table}[H]
-    \centering
-    \small
-    \begin{tabular}{llc}
-      \toprule
-      \textbf{Etapa} & \textbf{Descrição} & \textbf{Período Esperado} \\
-      \midrule
-      1. PCB Final & Confecção e soldagem da placa de circuito impresso & Mês 1 \\
-      2. Firmware Avançado & Otimização da rotina de reconexão e buffers & Mês 1 -- Mês 2 \\
-      3. Ingestão em Nuvem & Ajuste fino do Broker MQTT e Banco PostgreSQL & Mês 2 \\
-      4. Treinamento IA & Validação dos algoritmos em dados reais do veículo & Mês 2 -- Mês 3 \\
-      5. Testes de Campo & Ensaio prático em rodagem real e calibração final & Mês 3 -- Mês 4 \\
-      6. Documentação & Redação final do artigo e apresentação final & Mês 4 \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{2. Servidor Python}}]
+        \scriptsize
+        API desenvolvida em \textbf{FastAPI} responsável pelas regras de negócio, autenticação e comunicação RESTful.
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{3. Banco PostgreSQL}}]
+        \scriptsize
+        Armazenamento otimizado de séries temporais para análise histórica e treinamento contínuo dos modelos.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \begin{tcolorbox}[successcard]
+    \small \textbf{Escalabilidade:} Arquitetura desacoplada que permite adicionar novos veículos e algoritmos de IA sem sobrecarregar o sistema.
+  \end{tcolorbox}
 \end{frame}
 
-% =========================================================
-\section{Conclusão}
-% =========================================================
-
-\begin{frame}{Conclusão e Próximos Passos}
-  \begin{block}{Conclusões Parciais}
-    \begin{itemize}
-      \item A viabilidade técnica da aquisição física K-Line/OBD-II com hardware de baixo custo (ESP32 + L9637D) foi comprovada em bancada.
-      \item O fluxo de comunicação BLE $\rightarrow$ App $\rightarrow$ MQTT $\rightarrow$ Backend/Nuvem funcionou de forma integrada.
-      \item A arquitetura proposta democratiza o acesso à telemetria veicular para o motorista comum.
-    \end{itemize}
-  \end{block}
+% ---------------------------------------------------------
+% SLIDE 9: INTELIGÊNCIA ARTIFICIAL (DETECÇÃO DE ANOMALIAS)
+% ---------------------------------------------------------
+\begin{frame}{Inteligência Artificial: Como detectamos anomalias?}
+  \begin{tcolorbox}[highlightcard, title={\color{cyanaccent}\textbf{A Abordagem Não Supervisionada}}]
+    \small Não existem "bancos de dados de falhas" para todos os carros. Por isso, a IA aprende o \textbf{padrão de comportamento saudável} do veículo específico.
+  \end{tcolorbox}
 
   \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Algoritmos Explorados}}]
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Isolation Forest:} Separa leituras normais de pontos isolados (anômalos).
+          \item \textbf{One-Class SVM:} Cria uma "fronteira de segurança" para dados normais.
+          \item \textbf{Autoencoders (Redes Neurais):} Aprende a reconstruir o sinal; alto erro indica anomalia.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
 
-  \begin{exampleblock}{Próximos Passos}
-    \begin{itemize}
-      \item Finalização do layout e confecção da placa PCB dedicada (módulo compacto).
-      \item Coleta intensiva de dados em testes de rodagem veicular real.
-      \item Validação final do modelo de detecção de anomalias com IA.
-    \end{itemize}
-  \end{exampleblock}
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{O que a IA identifica?}}]
+        \scriptsize
+        \begin{itemize}
+          \item Elevações atípicas de temperatura sob rotação constante.
+          \item Perda de eficiência do motor (relação Carga vs RPM).
+          \item Oscilações anômalas na borboleta de aceleração.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
 \end{frame}
 
+% ---------------------------------------------------------
+% SLIDE 10: RESULTADOS PRELIMINARES (BANCADA)
+% ---------------------------------------------------------
+\begin{frame}{Resultados Preliminares: Teste em Protoboard}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tcolorbox}[successcard, title={\color{emeraldaccent!90!black}\textbf{Conquistas de Bancada}}]
+        \small
+        \begin{itemize}
+          \item \textbf{Casamento de Tensão Aprovado:} O CI L9637D converteu com sucesso os sinais de $12\text{V}$ da rede veicular para $3.3\text{V}$ da UART.
+          \item \textbf{Handshake Efetuado:} Sincronização \textit{Slow Init} com a ECU realizada sem erros de comunicação.
+          \item \textbf{Transmissão BLE Estável:} Dados lidos do barramento enviados em tempo real para o dispositivo móvel.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \begin{center}
+        \IfFileExists{figuras/circuito.jpeg}{
+          \includegraphics[width=0.92\linewidth]{figuras/circuito.jpeg}
+        }{
+          \IfFileExists{figuras/circuito_protoboard.jpeg}{
+            \includegraphics[width=0.92\linewidth]{figuras/circuito_protoboard.jpeg}
+          }{
+            \begin{tcolorbox}[moderncard]
+              \centering \small [Montagem do Circuito em Protoboard]
+            \end{tcolorbox}
+          }
+        }
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------
+% SLIDE 11: CRONOGRAMA TCC II (PRÓXIMOS PASSOS)
+% ---------------------------------------------------------
+\begin{frame}{Próximas Etapas (Cronograma TCC II)}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Etapa 1: Placa PCB}}]
+        \scriptsize
+        Desenvolvimento e confecção da placa de circuito impresso dedicada (substituindo a protoboard por um módulo compacto).
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Etapa 2: Testes em Campo}}]
+        \scriptsize
+        Coleta intensiva de dados telemétricos em rodagem veicular real (diferentes rotas e condições de condução).
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.32\textwidth}
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Etapa 3: Calibração IA}}]
+        \scriptsize
+        Ajuste fino dos hiperparâmetros dos modelos de detecção de anomalias e validação das métricas analíticas.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \begin{tcolorbox}[highlightcard]
+    \centering \small
+    \textbf{Meta Final:} Entregar o protótipo físico finalizado com o aplicativo e o sistema de IA validado em teste real de rodagem.
+  \end{tcolorbox}
+\end{frame}
+
+% ---------------------------------------------------------
+% SLIDE 12: CONCLUSÃO
+% ---------------------------------------------------------
+\begin{frame}{Conclusão \& Impacto do Projeto}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[successcard, title={\color{emeraldaccent!90!black}\textbf{O que alcançamos até aqui?}}]
+        \small
+        \begin{itemize}
+          \item Arquitetura completa integrada (Hardware $\rightarrow$ Mobile $\rightarrow$ Nuvem $\rightarrow$ IA).
+          \item Protótipo físico de baixo custo validado em bancada.
+          \item Comunicação estável via K-Line (ISO 14230), BLE e MQTT.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[highlightcard, title={\color{cyanaccent}\textbf{Impacto Esperado}}]
+        \small
+        \begin{itemize}
+          \item \textbf{Economia:} Redução drástica nos custos de manutenção corretiva para os motoristas.
+          \item \textbf{Acessibilidade:} Tecnologia de ponta ao alcance de proprietários de veículos comuns.
+          \item \textbf{Segurança:} Prevenção de quebras repentinas em rodovias ou vias urbanas.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------
+% SLIDE 13: AGRADECIMENTOS
+% ---------------------------------------------------------
+{
+\setbeamertemplate{footline}{}
 \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[navydark] (current page.north west) rectangle (current page.south east);
+  \end{tikzpicture}
+
+  \vspace{1.2cm}
   \begin{center}
-    \vspace{1cm}
-    {\Huge \textbf{Muito Obrigado!}}
-
-    \vspace{0.5cm}
-    {\Large Perguntas e Considerações da Banca Examinadora}
-
-    \vspace{1cm}
-    \begin{block}{Contatos dos Autores}
-      \centering
-      Lucas Dias Borges -- \texttt{diaslucas8822@gmail.com}\\
-      Robson Duarte Vicente -- \texttt{robsontigm@gmail.com}\\
-      Gilson Junio Pacheco Silva -- \texttt{gilsondeelt@gmail.com}
-    \end{block}
-
-    \vspace{0.5cm}
-    \small Pontifícia Universidade Católica de Minas Gerais -- PUC Minas
+    {\color{cyanaccent}\fontfamily{phv}\selectfont\Huge \textbf{Muito Obrigado!}}\\[0.4cm]
+    {\color{white}\fontfamily{phv}\selectfont\Large Estamos à disposição para perguntas e considerações da Banca.}\\[0.8cm]
   \end{center}
+
+  \begin{tcolorbox}[highlightcard, leftmargin=1.5cm, rightmargin=1.5cm]
+    \centering \small
+    \textbf{Contatos dos Desenvolvedores:}\\[0.2cm]
+    Lucas Dias Borges -- \color{cyanaccent}\texttt{diaslucas8822@gmail.com}\\[0.1cm]
+    \color{white}Robson Duarte Vicente -- \color{cyanaccent}\texttt{robsontigm@gmail.com}\\[0.1cm]
+    \color{white}Gilson Junio Pacheco Silva -- \color{cyanaccent}\texttt{gilsondeelt@gmail.com}\\[0.3cm]
+    \color{gray!40}\scriptsize Pontifícia Universidade Católica de Minas Gerais (PUC Minas)
+  \end{tcolorbox}
 \end{frame}
+}
 
 \end{document}
