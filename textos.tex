@@ -1,0 +1,557 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%% Template de Artigo Adaptado para Trabalho de Diplomação do ICEI %%%%%%%%%%%%%%%%%%%%%%%%
+%% codificação UTF-8 - Abntex - Latex -  							     %%
+%% Autor:    Fábio Leandro Rodrigues Cordeiro  (fabioleandro@pucminas.br)                            %% 
+%% Co-autor: Prof. João Paulo Domingos Silva  e Harison da Silva                                     %%
+%% Revisores normas NBR (Padrão PUC Minas): Helenice Rego Cunha e Prof. Theldo Cruz                  %%
+%% Versão: 1.0     13 de março 2014                                                                  %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\esp Introdução}
+
+Os veículos modernos e grande parte da frota em circulação geram um volume expressivo de dados relacionados ao seu funcionamento e às condições de operação \cite{Theissler}. Informações provenientes de sensores e sistemas de diagnóstico permitem obter parâmetros como velocidade, rotação do motor, temperatura, consumo de combustível e códigos de falha \cite{Amarasinghe2015}. Entretanto, grande parte dessas informações não é apresentada ao proprietário de forma acessível ou estruturada, limitando seu aproveitamento no acompanhamento contínuo do veículo.
+
+Embora existam soluções destinadas ao monitoramento e à análise de dados veiculares, muitas são voltadas a profissionais especializados, oficinas ou empresas com frotas de grande porte \cite{Zhang2009, KILLEEN2019607}. Além disso, tais ferramentas frequentemente possuem custos elevados ou exigem conhecimentos técnicos específicos, dificultando sua adoção por motoristas e proprietários de veículos particulares. Nesse cenário, persiste uma lacuna entre a telemetria disponibilizada pelos automóveis e sua transformação em informações úteis e compreensíveis para o usuário comum.
+
+Essa carência de informações tem impactos diretos na rotina e no orçamento do proprietário. Sem o monitoramento adequado, o condutor é frequentemente surpreendido por falhas mecânicas ou eletrônicas inesperadas \cite{Braden2014}. Além disso, diante de anomalias, os reparadores demandam tempo significativo apenas para investigar a causa raiz do problema, uma vez que não dispõem de um histórico operacional prévio do veículo, o que encarece e prolonga as visitas às oficinas \cite{Prytz2015}.
+
+Diante desse contexto, este trabalho propõe o desenvolvimento do \textit{AutoSense}, um sistema para monitoramento veicular de baixo custo, capaz de coletar dados de telemetria por meio da interface de diagnóstico OBD-II, disponibilizá-los ao usuário em tempo real e armazená-los em um banco de dados em nuvem \cite{Amarasinghe2015, VASAVI20218645}. O sistema também viabiliza a consulta a séries históricas e a geração de estatísticas sobre o comportamento do automóvel. Adicionalmente, investiga-se a aplicação de técnicas de inteligência artificial voltadas à detecção de anomalias, visando identificar precocemente desvios de padrão que possam indicar o início de possíveis falhas \cite{Vauji, enginead}.
+
+Com isso, busca-se democratizar o acesso aos dados veiculares para o usuário comum, fornecendo subsídios para a tomada de decisão preventiva e aumentando a previsibilidade sobre a saúde do automóvel. Do mesmo modo, o registro histórico servirá de apoio aos profissionais mecânicos, viabilizando diagnósticos mais ágeis, precisos e com menor custo de manutenção.
+
+
+\section{\esp Revisão Bibliográfica}
+
+Para fundamentar o desenvolvimento de sistemas de monitoramento e análise de dados veiculares, esta seção apresenta uma revisão dos principais conceitos e trabalhos da literatura. O conteúdo está organizado em três eixos centrais: as tecnologias de telemetria e comunicação veicular, as estratégias de manutenção automotiva e a aplicação de aprendizado de máquina em séries temporais veiculares.
+
+\subsection{Arquitetura de Diagnóstico Automotivo: ECU, Padrão OBD-II e Linha K}
+
+No ecossistema dos sistemas eletrônicos embarcados automotivos, o diagnóstico e a comunicação de dados fundamentam-se na interação entre a unidade de controle, a interface de padronização e o barramento físico de transmissão.
+
+A \textbf{ECU} (\textit{Electronic Control Unit}, ou Unidade de Controle Eletrônico) atua como o computador de bordo responsável por gerenciar múltiplos subsistemas do veículo. A partir da leitura de sensores e do acionamento de atuadores, ela controla funções essenciais como ponto de ignição, injeção de combustível, dosagem estequiométrica e controle de emissões gasosas.
+
+Para viabilizar a comunicação com a ECU e permitir a extração de dados operacionais e falhas, emprega-se o padrão \textbf{OBD-II} (\textit{On-Board Diagnostics II}). Regulamentado internacionalmente, o OBD-II define um padrão mandatório que contempla a padronização do conector físico de 16 pinos (SAE J1962), o formato dos códigos de falha (\textit{Diagnostic Trouble Codes} - DTCs) e os conjuntos de comandos para aquisição de parâmetros em tempo real (como rotação do motor, velocidade e temperaturas).
+
+Dentre as interfaces físicas previstas na especificação do conector OBD-II, a \textbf{Linha K} (\textit{K-Line}) consiste em um barramento serial assíncrono, bidirecional e de fio único (\textit{single-wire}), localizado convencionalmente no pino 7. Amplamente regida pelas normas ISO~9141-2 e ISO~14230 (\textit{Keyword Protocol 2000} - KWP2000), a Linha K opera sob níveis de tensão de 12\,V e taxas típicas de 10,4\,kbps. Ela funciona como o canal de interconexão física e de enlace entre a ECU e ferramentas externas de varredura (\textit{scanners}), permitindo o envio de requisições de inicialização e a leitura de dados de telemetria do trem de força (\textit{powertrain}).
+\subsection{Telemetria Veicular}
+
+A telemetria veicular refere-se à coleta, transmissão e análise de parâmetros operacionais do veículo de forma remota. A padronização da porta de diagnóstico a bordo (OBD-II) permitiu que dados essenciais da Unidade de Controle do Motor (ECU) pudessem ser acessados por meio de dispositivos externos. Amarasinghe et al. \cite{Amarasinghe2015} demonstraram a viabilidade de utilizar leitores OBD-II conectados a plataformas em nuvem para viabilizar tanto o monitoramento do comportamento do motorista quanto o diagnóstico veicular.
+
+Para que as informações coletadas cheguem aos servidores de aplicação, a arquitetura de Internet das Coisas (IoT) comumente adota a figura de um \textit{gateway} automotivo. Datta, Bonnet e Nikaein \cite{Datta2014} destacam que um \textit{gateway} centrado em IoT desempenha o papel crucial de converter protocolos locais de sensores para formatos de rede padronizados. De forma complementar, Ding et al. \cite{Ding2018} apontam que sistemas de telemetria veicular devem considerar modos de comunicação híbridos e tolerância a falhas de conexão, armazenando dados localmente em \textit{buffers} transitórios quando o veículo transita por áreas com conexão instável.
+
+
+\subsection{Abordagens de Manutenção Automotiva}
+
+Historicamente, a manutenção veicular é realizada de forma corretiva (após a ocorrência da falha) ou preventiva (baseada em intervalos rígidos de quilometragem ou tempo). Os sistemas de diagnóstico embarcados convencionais operam majoritariamente por meio de Códigos de Falha de Diagnóstico (DTCs), acionando avisos no painel apenas quando os limites de tolerância de um sensor ou subsistema já foram excedidos \cite{Braden2014}. 
+
+Pesquisas recentes indicam que esse modelo tradicional apresenta limitações operacionais expressivas \cite{Theissler, mca27010002}. Em muitos casos, o desgaste de um componente se desenvolve gradualmente, degradando o rendimento do automóvel muito antes de que um limite crítico de emergência seja registrado pela ECU. Zhang et al. \cite{Zhang2009} já apontavam que a conectividade veicular possibilita a transição para o prognóstico, permitindo identificar tendências de falha antes que ocorra a quebra mecânica. Essa abordagem é respaldada por estudos em veículos especiais e frotas de transporte \cite{Furch2017, KILLEEN2019607}, nos quais a manutenção baseada na condição (\textit{Condition-Based Maintenance} -- CBM) reduz custos com paradas não programadas e reboques.
+
+Ao invés de depender exclusivamente de alertas de falha no painel ou de datas fixas no calendário, a manutenção preditiva utiliza os dados reais de funcionamento do veículo para inferir o estado de saúde dos componentes, permitindo que o condutor planeje intervenções de forma mais econômica e antecipada \cite{mca27010002}.
+
+\subsection{Detecção de Anomalias}
+
+A utilização de dados de sensores veiculares para análise de desempenho e falhas foi explorada inicialmente em sistemas distribuídos de larga escala, como o \textit{Minefleet} \cite{Kargupta2010}, que demonstrou a viabilidade de minerar fluxos contínuos de telemetria para compreender o comportamento de frotas comerciais. Com o avanço do poder computacional embarcado e em nuvem, abordagens baseadas em aprendizado de máquina passaram a ser aplicadas diretamente sobre fluxos de parâmetros OBD-II \cite{Vauji}.
+
+Contudo, a literatura aponta um desafio central nessa área: a escassez de dados rotulados de falhas \cite{Theissler}. Como os veículos operam a maior parte de sua vida útil em condições normais, e provocar defeitos intencionais em motores é custoso e muitas vezes inviável, métodos de aprendizado puramente supervisionados tornam-se difíceis de generalizar na prática. Dessa forma, técnicas não supervisionadas e de detecção de \textit{outliers} em dados numéricos multidimensionais ganham grande relevância prática \cite{Zimek2012}.
+
+Uma estratégia amplamente investigada consiste em aprender o comportamento nominal (saudável) do veículo e monitorar os resíduos entre as estimativas do modelo e as leituras reais dos sensores. Prytz, Nowaczyk e Byttner \cite{Prytz} comprovaram a possibilidade de mapear relações físicas entre diferentes sensores sem conhecimento prévio de anomalias, identificando vazamentos de ar e obstruções de fluxo por meio da análise de desvios residuais. Essa linha foi estendida para o monitoramento contínuo de frotas de transporte coletivo \cite{Byttner2013, Rognvaldsson2018}, demonstrando que o desvio estatístico em relação aos padrões nominais permite antecipar necessidades de manutenção.
+
+A viabilidade desse acompanhamento também foi confirmada em subsistemas mecânicos específicos: Svensson, Byttner e Rögnvaldsson \cite{Svensson2008} aplicaram mapas auto-organizáveis para detectar falhas no sistema de arrefecimento do motor, enquanto Prytz et al. \cite{Prytz2015} correlacionaram registros de manutenção a dados telemétricos para prever intervenções em compressores de ar veiculares. Mais recentemente, conjuntos de dados abertos para a comunidade acadêmica, como o \textit{EngineAD} \cite{enginead}, reforçam que modelos não supervisionados treinados sobre dados multivariados de motores reais são eficazes para capturar estágios iniciais de degradação sem depender de falhas previamente catalogadas.
+
+Em síntese, a literatura converge para a integração entre telemetria de baixo custo, comunicação e modelos de aprendizado focados no comportamento normal do veículo, estabelecendo as bases para democratizar o diagnóstico preditivo para o usuário comum.
+
+
+\section{\esp Metodologia}
+
+\begin{figure}[H]
+    \centering
+      \caption{Diagrama do sistema AutoSense}
+    \includegraphics[width=1\linewidth]{figuras/autosense diagrama.jpg}
+  
+    \\\textbf{\footnotesize Fonte: Elaborado pelos autores}
+
+    \label{fig:placeholder}
+\end{figure}
+
+Para viabilizar a coleta, o processamento, o armazenamento e a detecção de anomalais dos dados veiculares com baixo custo de implantação, a arquitetura do sistema \textit{AutoSense} foi concebida de forma modular e distribuída em camadas. O fluxo de informações abrange desde a interface física com a ECU até a exibição em uma aplicação móvel e o processamento analítico em nuvem. 
+
+A metodologia de desenvolvimento adotada está estruturada nas seguintes etapas:
+\begin{enumerate}
+    \item Construção do módulo embarcado de aquisição física via K-Line;
+    \item Implementação do aplicativo móvel como central de exibição em tempo real e \textit{gateway} de borda com suporte a \textit{buffer} local;
+    \item Implantação da infraestrutura em nuvem para ingestão assíncrona e persistência de séries temporais;
+    \item Desenvolvimento do servidor backend e regras de negócio;
+    \item Treinamento, validação experimental e seleção de modelos de detecção de anomalias não supervisionados utilizando bases de dados de referência.
+\end{enumerate}
+
+
+\subsection{Módulo Embarcado e Aquisição de Dados (Hardware e Firmware)}
+
+A interface física com o barramento do automóvel é executada por um dispositivo embarcado baseado no microcontrolador ESP32. Para fins de compatibilidade com uma parcela significativa da frota de veículos nacionais que emprega a linha de comunicação K-Line (padronizada pelas normas ISO 9141-2 e ISO 14230-4/KWP2000), o circuito integra um transceptor (\textit{transceiver}) automotivo bidirecional modelo L9637D.
+
+O L9637D realiza o casamento de níveis lógicos entre as tensões nominais da rede veicular ($\approx 12\,\text{V}$) e os limites elétricos suportados pelos pinos de entrada e saída (GPIO) do ESP32 ($3{,}3\,\text{V}$). O \textit{firmware} desenvolvido no microcontrolador é responsável por:
+\begin{itemize}
+    \item Executar a rotina de inicialização e sincronização da comunicação com a ECU (\textit{slow init} ou \textit{fast init});
+    \item Requisitar periodicamente os identificadores de parâmetros operacionais (\textit{Parameter IDs} -- PIDs), tais como velocidade do veículo, rotação do motor (RPM), temperatura do líquido de arrefecimento e carga do motor;
+    \item Realizar a decodificação dos \textit{bytes} recebidos e a verificação de integridade dos pacotes por meio de \textit{checksum};
+    \item Disponibilizar as leituras estruturadas para transmissão sem fio local.
+\end{itemize}
+
+\subsection{Aplicativo Móvel}
+
+Visando eliminar a necessidade de módulos de comunicação celular (4G/LTE) dedicados no \textit{hardware} embarcado — o que elevaria a complexidade e o custo final —, o \textit{smartphone} do condutor atua como \textit{gateway} com a nuvem.
+
+A comunicação entre o ESP32 e o aplicativo ocorre via protocolo \textit{Bluetooth Low Energy} (BLE), garantindo baixo consumo energético. O aplicativo desempenha duas funções centrais:
+\begin{itemize}
+    \item \textbf{Painel de Bordo em Tempo Real (\textit{Dashboard}):} Processa os pacotes recebidos via BLE e renderiza instantaneamente as leituras dos sensores operacionais do veículo.
+    \item \textbf{Encaminhamento e Tolerância a Desconexões:} Utilizando as conexões de rede do próprio aparelho móvel (4G/5G ou Wi-Fi), o aplicativo empacota as leituras telemétricas e as publica na nuvem via MQTT (\textit{Message Queuing Telemetry Transport}). Em caso de perda temporária de conectividade com a Internet, os dados são retidos em uma fila local persistente (\textit{buffer} em SQLite) e transmitidos assincronamente assim que a conexão é restabelecida.
+\end{itemize}
+
+\subsection{Infraestrutura em Nuvem e Persistência de Dados}
+
+O ecossistema em nuvem foi dimensionado para gerenciar fluxos contínuos de séries temporais sem sobrecarregar a camada de aplicação:
+\begin{itemize}
+    \item \textbf{Broker MQTT:} Atua como ponto central de entrada e enfileiramento das mensagens telemétricas emitidas pelo aplicativo, assegurando baixo acoplamento e resiliência diante de picos de transmissão;
+    \item \textbf{Banco de Dados Relacional e Séries Temporais (PostgreSQL):} Um serviço consumidor em nuvem valida os \textit{payloads} provenientes dos tópicos do MQTT e persiste os registros em um banco de dados relacional PostgreSQL, estruturado com índices temporais e particionamento cronológico adequado para consultas analíticas rápidas de trajetos, telemetria contínua e registros históricos de falhas.
+\end{itemize}
+
+\subsection{Servidor Backend e Camada de Aplicação}
+
+As regras de negócio e os serviços para o aplicativo móvel são concentrados em um servidor \textit{backend} dedicado, acessível via API RESTful. As atribuições dessa camada incluem:
+\begin{itemize}
+    \item Gerenciamento de usuários e controle de acesso (cadastro, autenticação e renovação de \textit{tokens} seguros);
+    \item Gestão de dispositivos veiculares, estabelecendo a associação entre a conta do condutor, os identificadores de \textit{hardware} do ESP32 e as características do veículo cadastrado;
+    \item Processamento de consultas analíticas e agregação de histórico operacional, gerando relatórios de consumo, médias de velocidade e estatísticas de uso sob demanda.
+\end{itemize}
+
+\subsection{Desenvolvimento, Treinamento e Validação de Técnicas de Detecção de Anomalia}
+
+A camada analítica do projeto visa a identificação proativa de anomalias operacionais e a mitigação de falhas mecânicas severas. Considerando que, no cenário de aplicação real, os dados telemétricos consistem majoritariamente em estados saudáveis desprovidos de rótulos prévios de defeito, a modelagem fundamenta-se estritamente em paradigmas de aprendizado não supervisionado.
+
+Para fins de validação e calibração experimental, adotou-se uma metodologia baseada em \textit{datasets} públicos consolidados na literatura e disponibilizados na plataforma \textit{Kaggle}. Nessas bases, dados sob condições nominais são empregados para o treinamento dos modelos, enquanto registros contendo anomalias mecânicas clássicas induzidas (como falhas de ignição, variações térmicas excessivas e desvios na admissão de ar) são mantidos isolados para avaliar a capacidade de detecção no conjunto de teste.
+
+
+\subsection{Cronograma de Execução de TCC II}
+
+Com a consolidação prévia da interface básica, do pareamento BLE e da decodificação de PIDs em bancada, o plano de trabalho para a disciplina de Trabalho de Conclusão de Curso II estrutura-se em duas frentes paralelas: a evolução da infraestrutura embarcada e em nuvem, e a esteira contínua de exploração e validação de inteligência artificial sobre os dados telemétricos. As entregas e marcos programados de fevereiro a junho estão dispostos na Tabela~\ref{tab:cronograma}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Cronograma de entregas e atividades de TCC II.}
+\label{tab:cronograma}
+\begin{tabular}{|c|p{12cm}|}
+\hline
+\textbf{Mês} & \multicolumn{1}{c|}{\textbf{Entregas e Atividades Previstas}} \\ \hline
+\textbf{Fevereiro} & 
+\textbullet\ Confecção do circuito físico dedicado contendo componentes de proteção e filtragem elétrica automotiva; \newline
+\textbullet\ Implementação da fila local persistente (SQLite) no app móvel para suporte a operações desconectadas; \newline
+\textbullet\ Estudo aprofundado de técnicas não supervisionadas de machine learning e análise exploratória das bases telemétricas existentes. \\ \hline
+
+\textbf{Março} & 
+\textbullet\ Implantação do \textit{broker} MQTT em nuvem e modelagem das tabelas no PostgreSQL; \newline
+\textbullet\ Integração do módulo de publicação MQTT no aplicativo móvel; \newline
+\textbullet\ Pré-processamento, engenharia de atributos e experimentos iniciais com modelos de machine learning (\textit{baseline}). \\ \hline
+
+\textbf{Abril} & 
+\textbullet\ Treinamento, calibração e ajuste de hiperparâmetros dos modelos candidatos de detecção de anomalias; \newline
+\textbullet\ Estruturação do serviço de inferência e integração ao fluxo contínuo de processamento do backend; \newline
+\textbullet\ Finalização dos \textit{endpoints} da API RESTful para autenticação e consumo analítico. \\ \hline
+
+\textbf{Maio} & 
+\textbullet\ Instalação do módulo físico em automóvel real e execução de ensaios em percursos cotidianos; \newline
+\textbullet\ Consolidação da avaliação experimental comparativa de desempenho e assertividade dos modelos investigados; \newline
+\textbullet\ Redação da primeira versão completa do artigo final de TCC II. \\ \hline
+
+\textbf{Junho} & 
+\textbullet\ Revisão e consolidação do artigo definitivo junto ao professor orientador; \newline
+\textbullet\ Preparação do material visual e realização da defesa pública perante a banca examinadora. \\ \hline
+\end{tabular}
+\end{table}
+
+\section{\esp Resultados Preliminares}
+
+Nesta seção são apresentados os resultados parciais obtidos no estágio atual de desenvolvimento do projeto, englobando a prova de conceito do circuito físico, os testes iniciais de comunicação embarcada e a estruturação preliminar dos serviços de backend.
+
+\subsection{Montagem em Protoboard e Camada Física}
+\begin{figure}[!ht]
+    \centering
+     \caption{Circuito para comunicação via K-Line}
+    \includegraphics[width=1\linewidth]{figuras/circuito.jpeg}
+   
+    \\\textbf{\footnotesize Fonte: Elaborado pelos autores}
+
+    \label{fig:placeholder}
+\end{figure}
+Para a prototipagem rápida e validação da integridade elétrica entre os subsistemas, o circuito embarcado foi montado em uma protoboard.
+
+Os testes iniciais confirmaram a ligação correta do circuito eletrônico: os sinais elétricos do barramento K-Line veicular (operando na faixa nominal de $12\,\text{V}$) foram convertidos com sucesso para os níveis tolerados pelas portas GPIO do ESP32 ($3{,}3\,\text{V}$), e vice-versa.
+
+\subsection{Firmware de Aquisição, Decodificação e Transmissão BLE}
+
+No âmbito do \textit{firmware}, foram obtidos avanços expressivos no desenvolvimento do código embarcado para o microcontrolador ESP32. O protótipo foi programado com sucesso para executar a rotina de inicialização lenta (\textit{slow init} a 5 bauds), estabelecendo e sincronizando o canal de diagnóstico serial com a ECU veicular por meio do barramento K-Line.
+
+O algoritmo embarcado opera em um laço periódico de solicitação de parâmetros padronizados (PIDs OBD-II), requisitando variáveis essenciais de operação, tais como rotação do motor (RPM), velocidade do automóvel e temperatura do líquido de arrefecimento. Diferente dos ensaios iniciais de recepção bruta, o módulo já executa com sucesso a decodificação dos \textit{bytes} recebidos da ECU, convertendo os dados hexadecimais brutos (\textit{raw data}) para suas respectivas grandezas físicas de engenharia.
+
+Após a conversão, as leituras são estruturadas e serializadas no formato JSON (\textit{JavaScript Object Notation}), sendo então transmitidas via \textit{Bluetooth Low Energy} (BLE) para a aplicação móvel conectada. No estágio atual, a validação algorítmica de integridade dos pacotes por meio de \textit{checksum} e o tratamento de ruídos transitórios de barramento ainda não foram consolidados no fluxo de recepção, configurando-se como a próxima etapa de refinamento e robustez do software embarcado.
+
+\subsection{Protótipo Inicial da Interface do Aplicativo Móvel}
+
+No desenvolvimento da aplicação móvel, foi estruturada a interface inicial do painel de acompanhamento em tempo real (\textit{dashboard} OBD-II), apresentada na Figura \ref{fig:app_autosense}. A tela contempla a indicação de estado de varredura (\textit{scanning}) e a exibição organizada dos principais parâmetros operacionais previstos para o veículo, incluindo rotação do motor (RPM), velocidade, temperatura do líquido de arrefecimento, carga do motor, pressão do coletor de admissão (MAP) e correções de combustível de curto e longo prazo. Nesta fase inicial, a interface encontra-se pronta para receber e exibir as leituras reais assim que a integração completa via BLE com o \textit{firmware} for concluída.
+
+\begin{figure}[H]
+	\centering
+	\caption{Protótipo inicial do App}
+	\vspace{-0.3cm}
+	\includegraphics[width=0.38\textwidth]{figuras/app autosense.jpeg}
+	\vspace{-0.2cm}
+	\\\textbf{\footnotesize Fonte: Elaborado pelos autores}
+	\label{fig:app_autosense}
+\end{figure}
+
+
+\subsection{Serviço de Backend Inicial}
+
+Paralelamente, deu-se início à implementação de um servidor básico estruturado sob o padrão RESTful. Foi desenvolvido o módulo de autenticação e gerenciamento de contas, disponibilizando os primeiros \textit{endpoints} funcionais para cadastro e validação de novos usuários.
+
+Nesta fase preliminar, as operações de validação de usuários ocorrem com armazenamento em memória volátil de execução (sem a persistência formal em banco de dados), servindo prioritariamente para validar os contratos de rota, o formato de intercâmbio de mensagens (JSON) e as regras básicas de negócio. A conexão com o banco relacional PostgreSQL e a configuração do \textit{broker} MQTT constituem as próximas metas de implementação do sistema.
+
+% \section{\esp Desenvolvimento}
+
+% Todo título de seção ou subseção deverá ser seguido de texto.
+% Para as seções textuais utilizar numeração progressiva em algarismos arábicos, limitada até a seção quinária 
+% (NBR 6024/2003) da ABNT. Devem ser diferenciadas utilizando os recursos gráficos abaixo \cite{manualpuc}.
+% Os títulos das seções primárias devem ser em caixa alta, negrito, tamanho 12.
+
+% \subsection{\esp Seção secundária}
+
+% Os títulos das seções secundárias terão caixa baixa, negrito, tamanho 12.
+
+% \subsubsection{\esp Seção terciária}
+
+% Caixa baixa, itálico, negrito, tamanho 12.
+
+% \subsubsubsection{\esp Seção quartenária}
+ 
+%  Caixa baixa, sublinhado, negrito, tamanho 12.
+ 
+%  \subsubsubsubsection{\esp Seção quinária}
+ 
+%  Nas seções quinárias, deve ser usado caixa baixa, sem negrito, tamanho 12.
+
+% \section{\esp Elementos flutuantes}
+
+% Elementos inseridos no texto como imagens, tabelas, algoritmos etc.
+% Recomenda-se a colocação das ilustrações de forma centralizada, dentro das margens. 
+% Caso não seja possível, em \citeonline{manualpuc} recomenda-se utilizar recursos como: 
+%  a) utilizar letras com tamanho menor ao padrão do texto; a) imprimir a ilustração no sentido vertical; 
+%  c) imprimir em folha A3 ou superior e dobrá-la até atingir o tamanho da folha A4. 
+
+% Nas normas da PUC é afirmado a necessidade de se observar que todos os elementos flutuantes inseridos devem ter a formatação básica:
+
+% \begin{enumerate} 
+%  \item [a)] Título centralizado localizado na parte superior; 
+%  \item [a)] Fonte em tamanho 10 na parte inferior;
+%  \item [c)] Devem ser inseridas o mais próximos do texto que as referenciam.
+% \end{enumerate}
+
+
+% \subsection{\esp Inserções de ilustrações}
+
+% As ilustrações devem ser inseridas seguindo o exemplo da Figura \ref{fig:figura1}. 
+% % Figura
+% \begin{figure}[ht]
+% 	\centering	
+% 	\caption[\hspace{0.1cm}Grade Computacional.]{Uma Grade Computacional como fonte transparente}
+% 	\vspace{-0.4cm}
+% 	\includegraphics[width=0.6\textwidth]{figuras/grade-comp.png}
+% 	% Caption centralizada
+% % 	\captionsetup{justification=centering}
+% 	% Caption e fonte 
+% 	 \vspace{-0.2cm}
+% 	\\\textbf{\footnotesize Fonte: \cite{cap-livro} }
+% 	\label{fig:figura1}
+% \end{figure}
+% \vspace{-0.5cm}
+
+% \subsection{\esp Inserção de tela de software}
+
+% Nos casos de telas de \textit{software}, devem ser inseridas como figuras, e referenciadas no texto
+% como na Figura \ref{fig:tela1}. Além disso, é necessário que seja citada no texto a empresa desenvolvedora.
+
+% % Figura
+% \begin{figure}[!ht]
+% 	\centering	
+% 	\caption[\hspace{0.1cm}Exemplo de tela de software.]{Exemplo de tela de software}
+% 	  \vspace{-0.4cm}
+% 	\includegraphics[width=.8\textwidth]{figuras/tela1.png}
+% 	% Caption centralizada
+% % 	\captionsetup{justification=centering}
+% 	% Caption e fonte
+% 	 \vspace{-0.3cm}
+% 	\\\textbf{\footnotesize Fonte: \cite{tela1}}
+% 	\label{fig:tela1}
+% \end{figure}
+
+% \subsection{\esp Inserção de gráficos e mapas}
+
+% O gráfico é um tipo de ilustração que deve conter todos os elementos citados e também a descrição de seu título
+% diferenciando-o das figuras da mesma forma que no Gráfico 1. 
+
+% \begin{center}
+% 	\centering	
+%  	\textbf{Gráfico 1 - Exemplo de um gráfico} \\
+% %  	  \vspace{0.cm}
+% 	\includegraphics[width=0.7\textwidth]{figuras/access.png}
+% 	% Caption centralizada
+% % 	\captionsetup{justification=centering}
+% 	% Caption e fonte
+% 	 \vspace{-0.3cm}
+% 	\\\textbf{\footnotesize Fonte: \cite{tese}}
+% 	\label{grafico1}
+% \end{center}
+
+% A mesma regra se aplica para mapas, que devem ser adicionados seguindo as regras de apresentação já mostradas. No caso específico,
+% o título e a numeração, também como os gráficos, devem começar do numeral ``1'' depois da marcação ``Mapa'' seguido do nome do elemento.
+% Exemplo: \textbf{Mapa 1 - Exemplo de um Mapa}.
+
+%  \subsection{\esp Tabelas}
+
+% As tabelas devem ser abertas nas laterais, com espaços verticais separando
+% as colunas e sem espaços horizontais, exceto na
+% separação do cabeçalho. Um exemplo é a Tabela \ref{tab:tabela1}. 
+
+% % Tabela
+% \begin{table}[htb]
+% 	\centering
+% 	\caption{\hspace{0.1cm} Exemplo de uma tabela}
+% 	\vspace{-0.3cm} % espaço entre titulo e tabela
+% 	\label{tab:tabela1}
+% 	% Conteúdo da tabela
+% 	\begin{tabular}{l|c|c}
+%   \hline
+%     \textbf{Imagem}	& \textbf{transferência} & \textbf{tempo} \\
+%     \hline
+%      estação 1	& 7,72 MB/s &  1:22:18 \\
+%      estação 2	& 7,72 MB/s &  1:22:17 \\
+%      estação 3	& 7,59 MB/s & 1:24:25 \\
+%      estação 4  & 7,53 MB/s & 1:43:27 \\
+%      estação 5	& 6,14 MB/s  &  1:24:41 \\
+%      estação 6  &  7,50 MB/s & 1:23:53 \\
+%      estação 7  & 7,58 MB/s  &  1:24:02 \\
+%      estação 8  & 7,8 MB/s  &  1:29:06 \\
+%      estação 9  & 7,9 MB/s  &  1:30:05 \\
+%      estação 10 & 8,0 MB/s  &  1:32:03 \\
+%      \hline
+%  \end{tabular}
+%  	\vspace{.1cm}  %espaço entre tabela e fonte
+% 	\small
+% 	% Fonte
+% 	{\footnotesize\\ \textbf{Fonte: \cite{monog-fabio}}}
+% \end{table}
+
+% \subsection{\esp Quadros}
+
+% Os quadros diferem das tabelas por apresentarem dados textuais.
+% Esses dados podem ser esquemáticos, comparativos ou descritivos.
+
+%    \begin{center}
+%           \centering
+%        	\textbf{Quadro 1 - Bandas/Artistas de Rock e outros}\\
+% % 	\vspace{-0.3cm} % espaço entre titulo e tabela
+%         \label{quadro1}
+% 	\begin{tabular}{|c|c|c|c|} \hline
+% 	\multicolumn{4}{|c|}{\textbf{Bandas ou Artigas de Rock e outros}} 	  \\ 
+% 		\hline \textbf{	Progressivo} & Pink Floyd & Jethro Tull	& Yesterday \\ 
+% 		 \hline \textbf{ Metal}  & Metallica & Iron Maidam & Black Sabath \\ 
+% 		\hline \textbf{	Arena Rock} & Led Zeppelin & The Rolling Stones & Beatles \\ 
+% 		\hline \textbf{ Punk} & Ramones & Black Flag & NOFX	\\ 
+% 		\hline \textbf{	Nacional} & Ira & Engenheiros & Vinil	\\ 
+% 		\hline \textbf{	S.J.E.} & Apolo XI & Invasão 7 & Por do Sol \\ 
+% 		\hline \textbf{	Grunge} & Nirvana & Pear Jam & Alice in Chains	\\ 
+% 		\hline \textbf{	Rock Folk} & Bod Dylan & The Byrds &  The Mamas \& the Papas \\
+% 		\hline \textbf{	Blues} & B.B. King & Albert Colins & Mady Wathers \\ 
+% 		\hline \textbf{	New Wave} & The Police & The Pretenders, &  Duran Duran\\ 
+%  		\hline \textbf{	Rock Folk} & Bod Dylan & The Byrds &  The Mamas \& the Papas \\
+%  		\hline \textbf{	Rock alternativo} & R.E.M.& Hüsker Dü & Big Black\\ 
+ 		
+% 		\hline
+% 	\end{tabular}
+% 	\vspace{0.1cm} 
+% 	{\footnotesize\\ \textbf{Fonte: Dados da pesquisa}}
+%    \end{center}
+
+% Para gráficos, quadros e tabelas, cujos dados foram extraídos da própria pesquisa, 
+%  usar a expressão: Dados da pesquisa. Ver exemplo no Quadro 1.
+   
+
+% \subsection{\esp Inserção de algoritmos}
+
+% Para inserir um algoritmo, utilizar o exemplo do Algoritmo  \ref{alg:rnagenerica}.
+% Todos os algoritmos devem ser inseridos como figura, indicada por nome e  fonte. Caso 
+% forem de própria autoria, isso deverá ser mencionado na fonte, como elaboração feita pelos autores.
+
+% % algoritmo
+% % \begin{figure}[ht]
+% \begin{center}	
+% 	% Arquivo da figura
+% % 	\caption[\hspace{0.1cm} Texto da figuras.]{Algorítmo CAC RD Neural}
+%          \textbf{Algoritmo 1 -  CAC RD Neural}
+% 	\vspace{-0.3cm}
+% \begin{minipage}[ht]{13cm}
+% \begin{algorithm}[H]
+%   \footnotesize
+%   \caption{CAC-RD Neural}
+%   \label{alg:rnagenerica}
+%   \begin{algorithmic}[1]
+%       \STATE \textbf{Entrada:} Requisição da chamada
+%     \STATE \textbf{Saída:} Aceitação ou bloqueio da solicitação
+    
+%     \STATE Preenche o vetor de $attributes.size+1$ atributos com os valores dos atributos, sendo a primeira posição do vetor preenchida com o valor 1
+% 		\STATE $hidden\_layer\_size =  attributes.size*2+1;$
+
+%     \FOR{$i$ = 1 to $attributes.size+1$}
+%     	\STATE \textbf{normalizar}($Entrada_i$)
+%     \ENDFOR
+
+% 		\STATE $double [] net = new double [hidden\_layer\_size];$
+%     \STATE $net = hidden\_layer\_weights * attributes;$
+%    	\FOR{$i$ = 0 to hidden\_layer\_size}
+% 			\STATE $net [i] = 1.0 / (1.0 + exp((-1.0)*net[i]));$
+% 		\ENDFOR
+
+% 		\STATE $double [] ipVector = new double [hidden\_layer\_size+1];$
+%     \STATE $ipVector [0] = 1.0;$
+%    	\FOR{$i$ = 1 to $hidden\_layer\_size+1$}
+% 			\STATE $ipVector [i] = net [i-1];$
+% 		\ENDFOR
+		
+% 		\STATE $output = output\_layer\_weights *  ipVector;$
+%     \STATE output = \textbf{desnormalizar}(Saída)
+%     \STATE \textbf{net\_update} (requisition);
+    
+%     \STATE \textbf{Retorna} output; FIM
+%   \end{algorithmic}
+% \end{algorithm}
+% % \vspace{-0.3cm} % espaço entre algoritmo e fonte
+
+% \small \centering \textbf{\footnotesize Fonte: \cite{mestrado}.}
+% \end{minipage}
+% \end{center}
+% % \end{figure}
+
+% Para ilustrações criadas ou adaptadas a partir de outras ilustrações, usar as expressões: 
+% “Adaptado de...” ou “Criado pelo autor`` com dados extraídos de \ldots
+   
+   
+% \section{\esp CITAÇÕES}
+
+
+% Referências deverão ser adicionadas no arquivo \textit{bibliografia.bib}. Cada referência deverá ser adicionada conforme o padrão de normalização da PUC, 
+% o qual poderá ser consultado na página da biblioteca da PUC Minas \cite{manualpuc}. Todas as publicações citadas no texto deverão ter correspondente nas referências, 
+% e as indicações de autoria da citação e do ano deverão ser idênticas aos dados expostos.
+
+
+% \subsection{\esp Citação livre ou indireta}
+
+% Quando se reproduzir ideias, sem transcrever as palavras do autor, a indicação da página é opcional. Exemplos desse tipo de citação:
+% \begin{enumerate} 
+%  \item [a)] Citação com um autor \cite{knuth}. 
+%  \item [b)] Citação de artigos em revistas com dois autores \cite{artigo01}.
+%   \item [c)] Trabalho em congresso com três autores \cite{dovzan:01}.
+%  \item [d)] Trabalhos com mais de três autores \cite{cap-livro}.
+%  \item [e)] Dois autores em duas obras distintas \cite{knuth,groupp}.
+%  \item [d)] Trabalhos distintos com vários autores \cite{congresso,cap-livro}.
+ 
+% \end{enumerate}
+
+% \subsection{\esp Citação direta ou textual}
+
+% Transcrição literal de textos de outros autores. Nesse caso, deverão ser especificadas as páginas consultadas. 
+% Se desejar, poderão ser grafadas em itálico para melhor visualização.
+
+% \subsubsection{\esp Textual Curtas}
+
+% Quando curtas (até 3 linhas) serão inseridas na sequência normal do texto, entre aspas com as mesma formatação.
+
+% \subsubsection{\esp Textual Longas}
+
+% Citações longas (mais de 3 linhas) deverão constituir um parágrafo independente, recuado a 4 cm da margem esquerda, 
+% com letra tamanho 10 e digitado em espaço simples, sem aspas.
+% \begin{citacaodireta}
+% Hegel chama trabalho à forma específica da satisfação das necessidades, que
+% distingue da natureza o espírito existente. Assim como a linguagem infringe
+% a imposição da intuição e ordena o caos das múltiplas sensações em coisas
+% identificáveis, assim o trabalho infringe a imposição do \hspace{0.1cm}desejo \hspace{0.1cm}imediato \hspace{0.1cm}e
+% suspende, por assim dizer, o processo de satisfação das necessidades.
+% \cite[25]{habermas}.
+% \end{citacaodireta}
+
+
+% % Artigo \cite{whatershed:01}
+
+% \subsubsection{\esp Textual de outros idiomas (Tradução)}
+
+% \begin{citacaodireta} 
+% Um \textit{cluster} é um computador paralelo construído de componentes e processos de \textit{software} (tal como sistema de \textit{software}). 
+% Um \textit{cluster} é formado de nós, cada um contendo um ou mais processadores, memória que é compartilhada por todos os processadores do nodo 
+% (somente eles), e dispositivos periféricos adicionais (tais como discos), conectados pela rede e que permitem tráfego de dados entre os nós...
+% \cite[p. 10, tradução nossa]{groupp}\footnote {  … a cluster is a parallel computer that is constructed of commodity  componets and runs 
+% (as its system software) commodity software. A cluster is made of nodes, each conteining one or more processors, memory that is  shared 
+% by all of the processors in (and only on) the node, and addtional peripheral devices (surch as disks),
+%  connected by network that allows data to move between the nodes}.
+% \end{citacaodireta}
+ 
+% \subsection{\esp Exemplos de citações} 
+
+% Alguns exemplos de citações mais utilizadas e/ou que geram algumas dúvidas. É válido observar que não citaremos
+% todas as possibilidades de citações da norma da PUC Minas, sendo assim é de extrema relevância que se consulte 
+% o documento no site da Biblioteca da PUC Minas para maiores esclarecimentos acerca de citações \cite{manualpuc}.
+
+% \subsubsection{\esp Citação de monografia, dissertação e tese}
+
+% Exemplo de citação de monografia de curso de graduação ou especialização pode ser vista em \citeonline{monog-fabio}.
+% Exemplo de dissertação de mestrado é referida como \citeonline{mestrado}.
+
+% Para o caso de doutorado é citado da seguinte forma, Góes (\citeyear{tese}). Nesse exemplo é válido observar a forma
+% como está escrito no documento \LaTeX, pois citações que compreendem no texto o nome do autor como sua parte, necessitam 
+% do parâmetro \verb$\citeonline{}$. 
+
+% \subsubsection{\esp Livros e partes de livros}
+
+% Exemplo de capítulo de livro fica conforme este exemplo \cite{cap-livro}.
+
+% Para livros citados no corpo do texto e com duas citações juntas, ver os exemplos \citeonline{knuth,groupp}.
+% Caso essa citação não fizesse parte do texto será referencia dessa forma \cite{knuth,groupp}.
+
+% Citações institucionais ou documentos técnicos de alguma entidade devem ser citados desta forma \cite{pmbok}.
+
+% \subsubsection{\esp Tela de software}
+
+% Para  citar a tela de um \textit{software} faça da seguinte forma, \citeonline{tela1}.
+
+% \subsubsection{\esp Citações da Biblia Sagrada}
+
+% A Bíblia está dividida em duas grandes partes: O Antigo Testamento e o Novo Testamento, divididos em livros, capítulos e versículos. 
+% Portanto, a citação de partes da Bíblia deve apresentar o título do livro de forma abreviada ou por extenso, o número do capítulo e o número do versículo.
+
+
+% \begin{citacaodireta}
+% Moisés estendeu a mão sobre o mar. Com um forte \hspace{-0.1cm} vento \hspace{0.1cm} leste a \hspace{0.1cm}sobrar a
+% noite toda, o Senhor repeliu o mar e o pôs a seco. As águas se fenderam e
+% os filhos de Israel entraram no meio do mar a pé enxuto, enquanto as águas
+% formavam uma muralha à direita e à esquerda deles (\citeauthor{biblia} 14,21).
+% \end{citacaodireta}
+
+% \subsection{\esp Conclusão}
+
+% Discussão dos resultados obtidos na pesquisa. É onde se colocam as observações do autor. 
+% Poderá também apresentar sugestões de novas linhas de estudo.
+
+% A conclusão deve estar de acordo com os objetivos do trabalho.
+
+% A conclusão não deve apresentar citações ou interpretações de outros autores.
+
+% % \subsection{\esp Trabalhos futuros}
+% % 
+% % Sugestões de estudos posteriores são ser adicionados subseção deste capítulo de conclusão.
