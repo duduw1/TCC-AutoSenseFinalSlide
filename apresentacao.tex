@@ -112,7 +112,11 @@
   \begin{tikzpicture}[remember picture, overlay]
     \fill[navydark] (current page.north west) rectangle (current page.south east);
     \node[anchor=north west, inner sep=12pt] at (current page.north west) {
-      \IfFileExists{figuras/pucmg.png}{\includegraphics[height=1.0cm]{figuras/pucmg.png}}{}
+      \IfFileExists{figuras/brasao-pucminas-2025_COR.png}{
+        \includegraphics[height=1.0cm]{figuras/brasao-pucminas-2025_COR.png}
+      }{
+        \IfFileExists{figuras/pucmg.png}{\includegraphics[height=1.0cm]{figuras/pucmg.png}}{}
+      }
     };
   \end{tikzpicture}
 
@@ -203,30 +207,30 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 4: ENTENDENDO AS TECNOLOGIAS (SEM COMPLICAÇÃO)
+% SLIDE 4: ENTENDENDO AS TECNOLOGIAS (COM FOTOS OBD2)
 % ---------------------------------------------------------
 \begin{frame}{Entendendo as Tecnologias (Sem Complicação)}
   \begin{columns}[T]
     \begin{column}{0.31\textwidth}
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{ECU \& OBD-II}}]
         \scriptsize
-        \textbf{ECU:} Computador central que controla o motor.\\[0.1cm]
-        \textbf{OBD-II:} Padrão universal de conector e diagnóstico.
+        \textbf{ECU:} Computador central do carro.\\[0.05cm]
+        \textbf{OBD-II:} Padrão universal de conector de diagnóstico.
         \vspace{0.1cm}
-        \IfFileExists{figuras/obd2.jpg}{
-          \begin{center}\includegraphics[height=0.22\textheight]{figuras/obd2.jpg}\end{center}
+        \IfFileExists{figuras/obd2-conecto.jpeg}{
+          \begin{center}\includegraphics[height=0.24\textheight]{figuras/obd2-conecto.jpeg}\end{center}
         }{}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.31\textwidth}
-      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Linha K \& L9637D}}]
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Linha K \& Pinout}}]
         \scriptsize
-        \textbf{Linha K:} Fio de comunicação serial do carro ($12\text{V}$).\\[0.1cm]
+        \textbf{Linha K:} Fio de comunicação serial ($12\text{V}$).\\[0.05cm]
         \textbf{L9637D:} Chip que traduz $12\text{V}$ para $3.3\text{V}$ da nossa placa.
         \vspace{0.1cm}
-        \IfFileExists{figuras/linhak.jpg}{
-          \begin{center}\includegraphics[height=0.22\textheight]{figuras/linhak.jpg}\end{center}
+        \IfFileExists{figuras/obd2-pino-nomes.png}{
+          \begin{center}\includegraphics[height=0.24\textheight]{figuras/obd2-pino-nomes.png}\end{center}
         }{}
       \end{tcolorbox}
     \end{column}
@@ -240,7 +244,7 @@
     \end{column}
   \end{columns}
 
-  \vspace{0.2cm}
+  \vspace{0.15cm}
   \begin{tcolorbox}[highlightcard]
     \centering \scriptsize \color{white}
     \textbf{Conexão do Fluxo:} ECU $(12\text{V}) \xrightarrow{\text{Linha K}}$ L9637D $\xrightarrow{\text{UART (3.3V)}}$ ESP32 $\xrightarrow{\text{Bluetooth}}$ Celular $\xrightarrow{\text{4G/5G}}$ Nuvem com IA.
