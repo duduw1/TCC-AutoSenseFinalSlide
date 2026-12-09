@@ -12,8 +12,8 @@
 \usepackage{xcolor}
 
 % --- PALETA DE CORES DE ALTO CONTRASTE ---
-\definecolor{navydark}{RGB}{15, 23, 42}       % Slate 900 (Escuro para fundo/header)
-\definecolor{navyblue}{RGB}{30, 58, 138}      % Blue 900 (Títulos de cards claros)
+\definecolor{navydark}{RGB}{15, 23, 42}       % Slate 900 (Fundo escuro/header)
+\definecolor{navyblue}{RGB}{30, 58, 138}      % Blue 900 (Títulos de cards)
 \definecolor{cyanaccent}{RGB}{2, 132, 199}    % Sky 600 (Destaques)
 \definecolor{cyanbright}{RGB}{56, 189, 248}   % Sky 400 (Destaques em fundo escuro)
 \definecolor{emeraldaccent}{RGB}{16, 185, 129}% Emerald 500
@@ -95,7 +95,7 @@
 
 % --- DADOS DA APRESENTAÇÃO ---
 \title{AutoSense}
-\subtitle{Telemetria em Tempo Real e Detecção Inteligente de Anomalias Veiculares}
+\subtitle{Sistema de Telemetria e Detecção de Anomalias Veiculares}
 
 \author{Lucas Dias Borges \quad|\quad Robson Duarte Vicente \quad|\quad Gilson Junio Pacheco Silva}
 \institute{Engenharia de Computação -- PUC Minas}
@@ -119,7 +119,7 @@
   \vspace{0.8cm}
   \begin{center}
     {\color{cyanbright}\fontfamily{phv}\selectfont\Huge \textbf{AutoSense}}\\[0.15cm]
-    {\color{white}\fontfamily{phv}\selectfont\Large Telemetria Veicular em Tempo Real \& Detecção Inteligente de Anomalias}\\[0.3cm]
+    {\color{white}\fontfamily{phv}\selectfont\Large Sistema de Telemetria e Detecção de Anomalias Veiculares}\\[0.3cm]
     {\color{gray!30}\small Uma solução acessível de Internet das Coisas (IoT) e Inteligência Artificial para diagnóstico automotivo}
   \end{center}
 
@@ -133,36 +133,43 @@
 }
 
 % ---------------------------------------------------------
-% SLIDE 2: O CENÁRIO ATUAL (PROBLEMA VS SOLUÇÃO)
+% SLIDE 2: INTRODUÇÃO (NOVO SLIDE)
 % ---------------------------------------------------------
-\begin{frame}{O Cenário Atual: Como cuidamos dos carros hoje?}
+\begin{frame}{Introdução: O Desafio da Manutenção Veicular}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[alertcard, title={\color{rosetitle}\textbf{O Problema Atual}}]
-        \small
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Computadores sobre Rodas}}]
+        \scriptsize
         \begin{itemize}\setlength{\itemsep}{2pt}
-          \item \textbf{Cegueira Operacional:} O motorista só descobre uma falha quando a luz da injeção acende no painel.
-          \item \textbf{Custo Elevado:} Manutenções corretivas (após quebrar) custam até \textbf{5x mais} que ações preditivas.
-          \item \textbf{Equipamentos Restritos:} Scanners profissionais são caros ($\ge \text{R\$ 5.000}$) e restritos a oficinas.
+          \item Veículos modernos geram dados constantes de sensores lidos pela \textbf{ECU} via porta \textbf{OBD-II}.
+          \item Porém, esses dados \textbf{não são aproveitados} pelo condutor comum.
+          \item Manutenção atual é \textbf{reativa} (após a falha) ou \textbf{preventiva rígida} (tempo/km, ex: óleo).
+          \item Falta uma plataforma integrada e amigável.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[successcard, title={\color{emeraldtitle}\textbf{A Proposta AutoSense}}]
-        \small
+      \begin{tcolorbox}[alertcard, title={\color{rosetitle}\small\textbf{O Problema}}]
+        \scriptsize
         \begin{itemize}\setlength{\itemsep}{2pt}
-          \item \textbf{Monitoramento Contínuo:} Leitura de dados diretamente da central eletrônica do carro.
-          \item \textbf{Diagnóstico Preditivo:} IA que identifica comportamento anômalo \textbf{antes da quebra}.
-          \item \textbf{Baixo Custo \& Acessível:} Módulo embarcado econômico integrado ao celular do motorista.
+          \item \textbf{DTCs (Códigos de Falha):} Só acendem a luz no painel \textit{depois} que o defeito já ocorreu.
+          \item \textbf{Quebra Repentina:} Causa grandes custos, guinchos e transtornos inesperados.
+          \item Não existe alerta prévio de anomalias operacionais.
         \end{itemize}
+      \end{tcolorbox}
+
+      \vspace{0.15cm}
+      \begin{tcolorbox}[successcard, title={\color{emeraldtitle}\small\textbf{A Solução AutoSense}}]
+        \scriptsize
+        Criar um sistema de telemetria inteligente que \textbf{detecta anomalias precocemente} e alerta o motorista, reduzindo custos e aumentando a segurança.
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 3: O QUE É O AUTOSENSE? (FLUXO EM 3 PASSOS)
+% SLIDE 3: VISÃO GERAL DO AUTOSENSE (FLUXO EM 3 ETAPAS)
 % ---------------------------------------------------------
 \begin{frame}{Visão Geral do AutoSense: Fluxo em 3 Etapas}
   \begin{columns}[T]
@@ -176,14 +183,14 @@
     \begin{column}{0.31\textwidth}
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{2. App Móvel}}]
         \scriptsize
-        Exibe o painel ao vivo para o motorista e atua como Gateway enviando os dados (BLE $\rightarrow$ 4G/MQTT).
+        Exibe o painel ao vivo via BLE e atua como Gateway para a nuvem (\textit{integração MQTT em andamento}).
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.31\textwidth}
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{3. Nuvem \& IA}}]
         \scriptsize
-        Servidor backend armazena o histórico e algoritmos de IA detectam anomalias preventivas.
+        Servidor backend armazena o histórico e algoritmos de IA detectam anomalias preventivas (\textit{fase TCC II}).
       \end{tcolorbox}
     \end{column}
   \end{columns}
@@ -196,15 +203,19 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 4: ENTENDENDO OS COMPONENTES (SEM COMPLICAÇÃO)
+% SLIDE 4: ENTENDENDO AS TECNOLOGIAS (SEM COMPLICAÇÃO)
 % ---------------------------------------------------------
 \begin{frame}{Entendendo as Tecnologias (Sem Complicação)}
   \begin{columns}[T]
     \begin{column}{0.31\textwidth}
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{ECU \& OBD-II}}]
         \scriptsize
-        \textbf{ECU:} O computador central do carro que controla o motor.\\[0.1cm]
-        \textbf{OBD-II:} Padrão universal de tomada e mensagens de diagnóstico.
+        \textbf{ECU:} Computador central que controla o motor.\\[0.1cm]
+        \textbf{OBD-II:} Padrão universal de conector e diagnóstico.
+        \vspace{0.1cm}
+        \IfFileExists{figuras/obd2.jpg}{
+          \begin{center}\includegraphics[height=0.22\textheight]{figuras/obd2.jpg}\end{center}
+        }{}
       \end{tcolorbox}
     \end{column}
 
@@ -212,20 +223,24 @@
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Linha K \& L9637D}}]
         \scriptsize
         \textbf{Linha K:} Fio de comunicação serial do carro ($12\text{V}$).\\[0.1cm]
-        \textbf{L9637D:} Chip que traduz $12\text{V}$ do carro para $3.3\text{V}$ da nossa placa.
+        \textbf{L9637D:} Chip que traduz $12\text{V}$ para $3.3\text{V}$ da nossa placa.
+        \vspace{0.1cm}
+        \IfFileExists{figuras/linhak.jpg}{
+          \begin{center}\includegraphics[height=0.22\textheight]{figuras/linhak.jpg}\end{center}
+        }{}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.31\textwidth}
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{ESP32 \& BLE}}]
         \scriptsize
-        \textbf{ESP32:} O microcontrolador (cérebro) da placa embarcada.\\[0.1cm]
+        \textbf{ESP32:} Microcontrolador (cérebro) da placa embarcada.\\[0.1cm]
         \textbf{BLE:} Bluetooth leve que envia os dados para o celular.
       \end{tcolorbox}
     \end{column}
   \end{columns}
 
-  \vspace{0.25cm}
+  \vspace{0.2cm}
   \begin{tcolorbox}[highlightcard]
     \centering \scriptsize \color{white}
     \textbf{Conexão do Fluxo:} ECU $(12\text{V}) \xrightarrow{\text{Linha K}}$ L9637D $\xrightarrow{\text{UART (3.3V)}}$ ESP32 $\xrightarrow{\text{Bluetooth}}$ Celular $\xrightarrow{\text{4G/5G}}$ Nuvem com IA.
@@ -406,10 +421,10 @@
     \begin{column}{0.44\textwidth}
       \begin{center}
         \IfFileExists{figuras/circuito.jpeg}{
-          \includegraphics[height=0.58\textheight]{figuras/circuito.jpeg}
+          \strut\includegraphics[height=0.58\textheight]{figuras/circuito.jpeg}
         }{
           \IfFileExists{figuras/circuito_protoboard.jpeg}{
-            \includegraphics[height=0.58\textheight]{figuras/circuito_protoboard.jpeg}
+            \strut\includegraphics[height=0.58\textheight]{figuras/circuito_protoboard.jpeg}
           }{
             \begin{tcolorbox}[moderncard]
               \centering \small [Circuito em Protoboard]
