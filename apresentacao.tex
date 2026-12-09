@@ -240,7 +240,7 @@
         \textbf{OBD-II:} Padrão universal de conector de diagnóstico.
         \vspace{0.1cm}
         \IfFileExists{figuras/obd2-conecto.jpeg}{
-          \begin{center}\includegraphics[height=0.24\textheight]{figuras/obd2-conecto.jpeg}\end{center}
+          \begin{center}\includegraphics[height=0.20\textheight]{figuras/obd2-conecto.jpeg}\end{center}
         }{}
       \end{tcolorbox}
     \end{column}
@@ -252,7 +252,7 @@
         \textbf{L9637D:} Chip que traduz $12\text{V}$ para $3.3\text{V}$ da nossa placa.
         \vspace{0.1cm}
         \IfFileExists{figuras/obd2-pino-nomes.png}{
-          \begin{center}\includegraphics[height=0.24\textheight]{figuras/obd2-pino-nomes.png}\end{center}
+          \begin{center}\includegraphics[height=0.20\textheight]{figuras/obd2-pino-nomes.png}\end{center}
         }{}
       \end{tcolorbox}
     \end{column}
@@ -278,16 +278,12 @@
 % ---------------------------------------------------------
 \begin{frame}{Arquitetura Completa do Sistema}
   \begin{center}
-    \IfFileExists{figuras/autosense diagrama.jpg}{
-      \includegraphics[max height=0.68\textheight, max width=0.88\linewidth]{figuras/autosense diagrama.jpg}
-    }{
-      \IfFileExists{figuras/arquitetura_autosense.png}{
-        \includegraphics[max height=0.68\textheight, max width=0.88\linewidth]{figuras/arquitetura_autosense.png}
-      }{
-        \begin{tcolorbox}[moderncard]
-          \centering \small [Fluxo: Veículo / ECU $\rightarrow$ Módulo ESP32 + L9637D $\rightarrow$ App Android (BLE) $\rightarrow$ Broker MQTT $\rightarrow$ Backend Python / PostgreSQL / IA]
-        \end{tcolorbox}
-      }
+    \IfFileExists{figuras/autosense_diagrama.jpg}{%
+      \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{figuras/autosense_diagrama.jpg}%
+    }{%
+      \begin{tcolorbox}[moderncard]
+        \centering \small [Fluxo: Veículo / ECU $\rightarrow$ Módulo ESP32 + L9637D $\rightarrow$ App Android (BLE) $\rightarrow$ Broker MQTT $\rightarrow$ Backend Python / PostgreSQL / IA]
+      \end{tcolorbox}%
     }
   \end{center}
 \end{frame}
