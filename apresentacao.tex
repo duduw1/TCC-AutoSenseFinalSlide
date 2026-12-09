@@ -137,43 +137,65 @@
 }
 
 % ---------------------------------------------------------
-% SLIDE 2: INTRODUÇÃO (NOVO SLIDE)
+% SLIDE 2: CONTEXTUALIZAÇÃO (COMPUTADORES SOBRE RODAS)
 % ---------------------------------------------------------
-\begin{frame}{Introdução: O Desafio da Manutenção Veicular}
+\begin{frame}{Contextualização: O Cenário Automotivo Atual}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Computadores sobre Rodas}}]
         \scriptsize
-        \begin{itemize}\setlength{\itemsep}{2pt}
-          \item Veículos modernos geram dados constantes de sensores lidos pela \textbf{ECU} via porta \textbf{OBD-II}.
-          \item Porém, esses dados \textbf{não são aproveitados} pelo condutor comum.
-          \item Manutenção atual é \textbf{reativa} (após a falha) ou \textbf{preventiva rígida} (tempo/km, ex: óleo).
-          \item Falta uma plataforma integrada e amigável.
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Monitoramento Constante:} Veículos atuais são sistemas embarcados complexos que monitoram dezenas de sensores via \textbf{ECU}.
+          \item \textbf{Acesso OBD-II:} Todos esses dados trafegam e podem ser lidos pela tomada de diagnóstico \textbf{OBD-II}.
+          \item \textbf{Subaproveitamento:} A imensa quantidade de dados gerados \textbf{não é aproveitada} pelo motorista comum.
         \end{itemize}
       \end{tcolorbox}
     \end{column}
 
     \begin{column}{0.48\textwidth}
-      \begin{tcolorbox}[alertcard, title={\color{rosetitle}\small\textbf{O Problema}}]
+      \begin{tcolorbox}[moderncard, title={\color{navyblue}\small\textbf{Modelos Tradicionais de Manutenção}}]
         \scriptsize
-        \begin{itemize}\setlength{\itemsep}{2pt}
-          \item \textbf{DTCs (Códigos de Falha):} Só acendem a luz no painel \textit{depois} que o defeito já ocorreu.
-          \item \textbf{Quebra Repentina:} Causa grandes custos, guinchos e transtornos inesperados.
-          \item Não existe alerta prévio de anomalias operacionais.
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Manutenção Reativa:} O conserto só é realizado \textbf{depois} que a falha mecânica/elétrica já aconteceu.
+          \item \textbf{Manutenção Preventiva Rígida:} Trocas baseadas unicamente em intervalos fixos de tempo ou km (ex: troca de óleo).
+          \item \textbf{Lacuna:} Falta uma plataforma integrada para coleta, histórico e análise do estado real do carro.
         \end{itemize}
-      \end{tcolorbox}
-
-      \vspace{0.15cm}
-      \begin{tcolorbox}[successcard, title={\color{emeraldtitle}\small\textbf{A Solução AutoSense}}]
-        \scriptsize
-        Criar um sistema de telemetria inteligente que \textbf{detecta anomalias precocemente} e alerta o motorista, reduzindo custos e aumentando a segurança.
       \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 3: VISÃO GERAL DO AUTOSENSE (FLUXO EM 3 ETAPAS)
+% SLIDE 3: O PROBLEMA VS A SOLUÇÃO PROPOSTA
+% ---------------------------------------------------------
+\begin{frame}{O Problema \& A Solução Proposta}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[alertcard, title={\color{rosetitle}\small\textbf{O Problema}}]
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Luz de Injeção (DTCs) Tardia:} Códigos de falha só acendem quando o defeito grave já ocorreu.
+          \item \textbf{Quebra Repentina:} Carro para inesperadamente na rua ou rodovia, causando \textbf{guinchos, perigo e custos altíssimos}.
+          \item Sem mecanismo que alerte o motorista sobre desvios gradativos do veículo.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[successcard, title={\color{emeraldtitle}\small\textbf{A Solução AutoSense}}]
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Detecção Precoce:} Sistema que analisa padrões com IA e alerta anomalias \textbf{antes da quebra}.
+          \item \textbf{Exemplo Prático:} Alerta de aquecimento gradual ou variação na borboleta \textit{antes} do motor ferver ou falhar.
+          \item \textbf{Benefícios:} Maior confiança no veículo, segurança e redução drástica dos custos de manutenção.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------
+% SLIDE 4: VISÃO GERAL DO AUTOSENSE (FLUXO EM 3 ETAPAS)
 % ---------------------------------------------------------
 \begin{frame}{Visão Geral do AutoSense: Fluxo em 3 Etapas}
   \begin{columns}[T]
@@ -207,7 +229,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 4: ENTENDENDO AS TECNOLOGIAS (COM FOTOS OBD2)
+% SLIDE 5: ENTENDENDO AS TECNOLOGIAS (COM FOTOS OBD2)
 % ---------------------------------------------------------
 \begin{frame}{Entendendo as Tecnologias (Sem Complicação)}
   \begin{columns}[T]
@@ -252,7 +274,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 5: ARQUITETURA GERAL DO SISTEMA
+% SLIDE 6: ARQUITETURA GERAL DO SISTEMA
 % ---------------------------------------------------------
 \begin{frame}{Arquitetura Completa do Sistema}
   \begin{center}
@@ -271,7 +293,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 6: MÓDULO EMBARCADO (HARDWARE & FIRMWARE)
+% SLIDE 7: MÓDULO EMBARCADO (HARDWARE & FIRMWARE)
 % ---------------------------------------------------------
 \begin{frame}{Módulo Embarcado: Funcionamento do Hardware}
   \begin{columns}[T]
@@ -306,7 +328,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 7: APLICATIVO MÓVEL (GATEWAY IOT)
+% SLIDE 8: APLICATIVO MÓVEL (GATEWAY IOT)
 % ---------------------------------------------------------
 \begin{frame}{Aplicativo Móvel: Painel de Bordo \& Gateway IoT}
   \begin{columns}[T]
@@ -340,7 +362,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 8: INFRAESTRUTURA EM NUVEM E BACKEND
+% SLIDE 9: INFRAESTRUTURA EM NUVEM E BACKEND
 % ---------------------------------------------------------
 \begin{frame}{Nuvem \& Backend: Infraestrutura de Dados}
   \begin{columns}[T]
@@ -373,7 +395,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 9: INTELIGÊNCIA ARTIFICIAL (DETECÇÃO DE ANOMALIAS)
+% SLIDE 10: INTELIGÊNCIA ARTIFICIAL (DETECÇÃO DE ANOMALIAS)
 % ---------------------------------------------------------
 \begin{frame}{Inteligência Artificial: Detecção de Anomalias}
   \begin{tcolorbox}[highlightcard, title={\color{cyanbright}\small\textbf{Aprendizado Não Supervisionado}}]
@@ -407,7 +429,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 10: RESULTADOS PRELIMINARES (BANCADA)
+% SLIDE 11: RESULTADOS PRELIMINARES (BANCADA)
 % ---------------------------------------------------------
 \begin{frame}{Resultados Preliminares: Testes em Protoboard}
   \begin{columns}[T]
@@ -441,7 +463,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 11: CRONOGRAMA TCC II (PRÓXIMOS PASSOS)
+% SLIDE 12: CRONOGRAMA TCC II (PRÓXIMOS PASSOS)
 % ---------------------------------------------------------
 \begin{frame}{Próximas Etapas (Cronograma TCC II)}
   \begin{columns}[T]
@@ -475,7 +497,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 12: CONCLUSÃO
+% SLIDE 13: CONCLUSÃO
 % ---------------------------------------------------------
 \begin{frame}{Conclusão \& Impacto do Projeto}
   \begin{columns}[T]
@@ -504,7 +526,7 @@
 \end{frame}
 
 % ---------------------------------------------------------
-% SLIDE 13: AGRADECIMENTOS
+% SLIDE 14: AGRADECIMENTOS
 % ---------------------------------------------------------
 {
 \setbeamertemplate{footline}{}

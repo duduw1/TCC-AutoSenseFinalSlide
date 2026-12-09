@@ -1,4 +1,4 @@
-# AutoSense — Roteiro e Texto dos Slides da Apresentação
+# AutoSense — Roteiro e Texto dos Slides da Apresentação (14 Slides)
 
 Este documento contém todo o texto da apresentação de slides do **AutoSense** organizado slide a slide para fácil leitura, revisão e edição.
 
@@ -6,67 +6,77 @@ Este documento contém todo o texto da apresentação de slides do **AutoSense**
 
 ## 📌 Slide 1: Capa (Título da Apresentação)
 - **Título Principal:** AutoSense
-- **Subtítulo:** Telemetria Veicular em Tempo Real & Detecção Inteligente de Anomalias
+- **Subtítulo:** Sistema de Telemetria e Detecção de Anomalias Veiculares
 - **Descrição Curta:** Uma solução acessível de Internet das Coisas (IoT) e Inteligência Artificial para diagnóstico automotivo.
 - **Autores:** Lucas Dias Borges | Robson Duarte Vicente | Gilson Junio Pacheco Silva
 - **Instituição:** Instituto de Ciências Exatas e de Informática (ICEI) – PUC Minas
 
 ---
 
-## 📌 Slide 2: O Cenário Atual (Problema vs. Solução)
-- **Título:** O Cenário Atual: Como cuidamos dos carros hoje?
-- **O Problema Atual (Alerta / Vermelho):**
-  - **Cegueira Operacional:** O motorista só descobre uma falha quando a luz da injeção acende no painel.
-  - **Custo Elevado:** Manutenções corretivas (após quebrar) custam até 5x mais que ações preditivas.
-  - **Equipamentos Restritos:** Scanners profissionais são caros (≥ R$ 5.000) e restritos a oficinas.
-- **A Proposta AutoSense (Solução / Verde):**
-  - **Monitoramento Contínuo:** Leitura de dados diretamente da central eletrônica do carro.
-  - **Diagnóstico Preditivo:** Inteligência Artificial que identifica comportamento anômalo antes da quebra.
-  - **Baixo Custo & Acessível:** Módulo embarcado econômico integrado ao celular do motorista.
+## 📌 Slide 2: Contextualização (O Cenário Automotivo Atual)
+- **Título:** Contextualização: O Cenário Automotivo Atual
+- **Computadores sobre Rodas:**
+  - Veículos atuais são sistemas embarcados complexos que monitoram dezenas de sensores via **ECU**.
+  - Todos esses dados trafegam e podem ser lidos pela tomada de diagnóstico **OBD-II**.
+  - A imensa quantidade de dados gerados **não é aproveitada** pelo motorista comum.
+- **Modelos Tradicionais de Manutenção:**
+  - **Manutenção Reativa:** O conserto só é realizado **depois** que a falha mecânica/elétrica já aconteceu.
+  - **Manutenção Preventiva Rígida:** Trocas baseadas unicamente em intervalos fixos de tempo ou km (ex: troca de óleo).
+  - **Lacuna:** Falta uma plataforma integrada para coleta, histórico e análise do estado real do carro.
 
 ---
 
-## 📌 Slide 3: Visão Geral do AutoSense (Fluxo em 3 Etapas)
+## 📌 Slide 3: O Problema & A Solução Proposta
+- **Título:** O Problema & A Solução Proposta
+- **O Problema (Alerta / Vermelho):**
+  - **Luz de Injeção (DTCs) Tardia:** Códigos de falha só acendem quando o defeito grave já ocorreu.
+  - **Quebra Repentina:** Carro para inesperadamente na rua ou rodovia, causando **guinchos, perigo e custos altíssimos**.
+  - Sem mecanismo que alerte o motorista sobre desvios gradativos do veículo.
+- **A Solução AutoSense (Sucesso / Verde):**
+  - **Detecção Precoce:** Sistema que analisa padrões com IA e alerta anomalias **antes da quebra**.
+  - **Exemplo Prático:** Alerta de aquecimento gradual ou variação na borboleta *antes* do motor ferver ou falhar.
+  - **Benefícios:** Maior confiança no veículo, segurança e redução drástica dos custos de manutenção.
+
+---
+
+## 📌 Slide 4: Visão Geral do AutoSense (Fluxo em 3 Etapas)
 - **Título:** Visão Geral do AutoSense: Fluxo em 3 Etapas
 - **Etapa 1 — Coleta Embarcada:** Placa conectada ao carro lê dados da ECU (RPM, Temperatura, Carga) em tempo real via K-Line.
-- **Etapa 2 — App Móvel:** Exibe o painel ao vivo para o motorista e atua como Gateway enviando os dados (BLE → 4G/MQTT).
-- **Etapa 3 — Nuvem & IA:** Servidor backend armazena o histórico e algoritmos de IA detectam anomalias preventivas.
+- **Etapa 2 — App Móvel:** Exibe o painel ao vivo via BLE e atua como Gateway enviando os dados (BLE → 4G/MQTT) (*integração MQTT em andamento*).
+- **Etapa 3 — Nuvem & IA:** Servidor backend armazena o histórico e algoritmos de IA detectam anomalias preventivas (*fase TCC II*).
 - **Objetivo Principal:** Democratizar a telemetria automotiva, entregando diagnóstico inteligente e acessível na palma da mão do condutor comum.
 
 ---
 
-## 📌 Slide 4: Entendendo as Tecnologias (Sem Complicação)
+## 📌 Slide 5: Entendendo as Tecnologias (Sem Complicação)
 - **Título:** Entendendo as Tecnologias (Sem Complicação)
 - **Bloco 1 — ECU & OBD-II:**
-  - **ECU:** O computador central do carro que controla o motor.
-  - **OBD-II:** Padrão universal de tomada e mensagens de diagnóstico.
-- **Bloco 2 — Linha K & L9637D:**
-  - **Linha K:** Fio de comunicação serial do carro (12V).
-  - **L9637D:** Chip que traduz 12V do carro para 3.3V da nossa placa.
+  - **ECU:** Computador central que controla o motor.
+  - **OBD-II:** Padrão universal de conector de diagnóstico.
+  - *(Foto exibida: Conector físico OBD-II)*
+- **Bloco 2 — Linha K & Pinout:**
+  - **Linha K:** Fio de comunicação serial (12V).
+  - **L9637D:** Chip que traduz 12V para 3.3V da nossa placa.
+  - *(Foto exibida: Pinout dos pinos do conector)*
 - **Bloco 3 — ESP32 & BLE:**
-  - **ESP32:** O microcontrolador (cérebro) da placa embarcada.
+  - **ESP32:** Microcontrolador (cérebro) da placa embarcada.
   - **BLE:** Bluetooth leve que envia os dados para o celular.
 - **Conexão do Fluxo:** ECU (12V) → Linha K → L9637D → UART (3.3V) → ESP32 → Bluetooth → Celular → 4G/5G → Nuvem com IA.
 
 ---
 
-## 📌 Slide 5: Arquitetura Completa do Sistema
+## 📌 Slide 6: Arquitetura Completa do Sistema
 - **Título:** Arquitetura Completa do Sistema
-- **Diagrama de Blocos:**
-  `Veículo / ECU` → `Módulo ESP32 + L9637D` → `App Android (BLE)` → `Broker MQTT` → `Backend Python / PostgreSQL / IA`
+- **Diagrama de Fluxo:** `Veículo / ECU` → `Módulo ESP32 + L9637D` → `App Android (BLE)` → `Broker MQTT` → `Backend Python / PostgreSQL / IA`
 - **Mídia:** Imagem do Diagrama de Arquitetura (`autosense diagrama.jpg`).
 
 ---
 
-## 📌 Slide 6: Módulo Embarcado (Funcionamento do Hardware)
+## 📌 Slide 7: Módulo Embarcado (Funcionamento do Hardware)
 - **Título:** Módulo Embarcado: Funcionamento do Hardware
 - **Tarefas do Firmware no ESP32:**
   1. **Slow Init:** Envia pulso de 5 baud para conectar à ECU (ISO 14230 / KWP2000).
-  2. **Leitura de PIDs:** Requisita continuamente:
-     - Rotação do Motor (RPM)
-     - Temperatura do Motor (°C)
-     - Abertura da Borboleta (%)
-     - Carga Calculada (%)
+  2. **Leitura de PIDs:** Requisita continuamente: RPM, Temperatura (°C), Abertura da Borboleta (%) e Carga Calculada (%).
   3. **BLE:** Valida checksum e envia via Bluetooth.
 - **Destaques de Engenharia:**
   - **Proteção Elétrica:** O CI L9637D isola o ESP32 contra picos de 14V da bateria.
@@ -75,7 +85,7 @@ Este documento contém todo o texto da apresentação de slides do **AutoSense**
 
 ---
 
-## 📌 Slide 7: Aplicativo Móvel (Painel de Bordo & Gateway IoT)
+## 📌 Slide 8: Aplicativo Móvel (Painel de Bordo & Gateway IoT)
 - **Título:** Aplicativo Móvel: Painel de Bordo & Gateway IoT
 - **Funções do App Móvel:**
   - **Painel ao Vivo:** Exibe dados operacionais em tempo real com interface intuitiva.
@@ -85,7 +95,7 @@ Este documento contém todo o texto da apresentação de slides do **AutoSense**
 
 ---
 
-## 📌 Slide 8: Nuvem & Backend (Infraestrutura de Dados)
+## 📌 Slide 9: Nuvem & Backend (Infraestrutura de Dados)
 - **Título:** Nuvem & Backend: Infraestrutura de Dados
 - **Componentes de Nuvem:**
   1. **Broker MQTT:** Mosquitto para recepção assíncrona, leve e escalável dos dados telemétricos.
@@ -95,21 +105,15 @@ Este documento contém todo o texto da apresentação de slides do **AutoSense**
 
 ---
 
-## 📌 Slide 9: Inteligência Artificial (Detecção de Anomalias)
+## 📌 Slide 10: Inteligência Artificial (Detecção de Anomalias)
 - **Título:** Inteligência Artificial: Detecção de Anomalias
 - **Aprendizado Não Supervisionado:** Como não existem falhas previamente rotuladas para todos os veículos, a IA aprende o padrão de comportamento saudável do carro específico.
-- **Algoritmos Explorados:**
-  - **Isolation Forest:** Isola leituras fora do padrão normal.
-  - **One-Class SVM:** Delimita a fronteira dos dados saudáveis.
-  - **Autoencoders:** Redes neurais que medem o erro de reconstrução do sinal.
-- **O que a IA identifica?**
-  - Aumento atípico de temperatura em rotação constante.
-  - Perda de eficiência do motor (relação Carga vs RPM).
-  - Oscilações anômalas no sensor da borboleta.
+- **Algoritmos Explorados:** Isolation Forest, One-Class SVM e Autoencoders.
+- **O que a IA identifica?** Aumento atípico de temperatura em rotação constante, perda de eficiência do motor e oscilações anômalas na borboleta.
 
 ---
 
-## 📌 Slide 10: Resultados Preliminares (Testes em Protoboard)
+## 📌 Slide 11: Resultados Preliminares (Testes em Protoboard)
 - **Título:** Resultados Preliminares: Testes em Protoboard
 - **Resultados de Bancada:**
   - **Conversão de Tensão:** O CI L9637D converteu com sucesso os sinais de 12V da linha K para 3.3V da UART do ESP32.
@@ -119,7 +123,7 @@ Este documento contém todo o texto da apresentação de slides do **AutoSense**
 
 ---
 
-## 📌 Slide 11: Próximas Etapas (Cronograma TCC II)
+## 📌 Slide 12: Próximas Etapas (Cronograma TCC II)
 - **Título:** Próximas Etapas (Cronograma TCC II)
 - **Etapas Planejadas:**
   1. **Placa PCB Final:** Desenvolvimento e fabricação da placa de circuito impresso dedicada (módulo compacto para o carro).
@@ -129,20 +133,14 @@ Este documento contém todo o texto da apresentação de slides do **AutoSense**
 
 ---
 
-## 📌 Slide 12: Conclusão & Impacto do Projeto
+## 📌 Slide 13: Conclusão & Impacto do Projeto
 - **Título:** Conclusão & Impacto do Projeto
-- **Conquistas Parciais:**
-  - Arquitetura completa integrada (Hardware → App → Nuvem → IA).
-  - Protótipo físico de baixo custo validado em bancada.
-  - Comunicação estável via K-Line (ISO 14230), BLE e MQTT.
-- **Impacto Esperado:**
-  - **Economia:** Redução de custos ao evitar manutenções corretivas pesadas.
-  - **Acessibilidade:** Tecnologia preditiva ao alcance de motoristas comuns.
-  - **Segurança:** Prevenção de quebras inesperadas em vias e rodovias.
+- **Conquistas Parciais:** Arquitetura integrada (Hardware → App → Nuvem → IA), protótipo físico de baixo custo validado em bancada e comunicação estável via K-Line, BLE e MQTT.
+- **Impacto Esperado:** Economia (evitar manutenções corretivas pesadas), Acessibilidade e Segurança.
 
 ---
 
-## 📌 Slide 13: Agradecimentos
+## 📌 Slide 14: Agradecimentos
 - **Título:** Muito Obrigado!
 - **Mensagem:** Estamos à disposição para perguntas e considerações da Banca.
 - **Contatos dos Desenvolvedores:**
